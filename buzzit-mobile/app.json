@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Buzzit",
+    "slug": "buzzit-mobile",
+    "version": "2.4.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0d0d0d",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.buzzit.app"
+    },
+    "android": {
+      "package": "com.buzzit.app",
+      "permissions": [
+        "RECEIVE_SMS",
+        "READ_SMS"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#0d0d0d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-dev-client",
+      "./plugins/withBuzzitSpendNative"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "dc29847d-960e-4c80-a2fe-3425b8476302"
+      }
+    },
+    "owner": "bhavyagupta23s-team"
+  }
+}

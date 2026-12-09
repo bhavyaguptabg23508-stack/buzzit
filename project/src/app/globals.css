@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 70%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 80%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 70%;
+    --chart-1: 0 0% 100%;
+    --chart-2: 0 0% 70%;
+    --chart-3: 0 0% 50%;
+    --chart-4: 0 0% 30%;
+    --chart-5: 0 0% 10%;
+    --radius: 1.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body transition-colors duration-300;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 25% 0%, hsla(0, 0%, 100%, 0.03) 0%, transparent 50%);
+  }
+}
+
+.glass-card {
+  @apply bg-card/40 backdrop-blur-2xl border border-white/5 shadow-[0_0_20px_rgba(0,0,0,0.5)];
+}
+
+.grey-gradient-text {
+  @apply bg-gradient-to-br from-gray-100 via-gray-400 to-gray-600 bg-clip-text text-transparent;
+}
+
+.grey-gradient-bg {
+  @apply bg-gradient-to-br from-gray-200 via-gray-400 to-gray-500 text-black shadow-[0_0_15px_rgba(255,255,255,0.05)];
+}
+
+.neon-gradient-bg {
+  @apply grey-gradient-bg;
+}
+
+.amber-gradient-bg {
+  @apply bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 text-black;
+}
+
+.phone-container {
+  max-width: 390px;
+  width: 100%;
+  height: 100vh;
+  @apply relative mx-auto bg-background rounded-none md:rounded-[3rem] border-none md:border md:border-border shadow-none md:shadow-2xl overflow-hidden flex flex-col;
+}
+
+@media (min-height: 845px) {
+  .phone-container {
+    height: 844px;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

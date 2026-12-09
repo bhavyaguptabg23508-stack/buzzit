@@ -1,0 +1,607 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores user-specific data, personal settings, and general application preferences.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "memberSinceDate": {
+          "type": "string",
+          "description": "The date when the user joined the application.",
+          "format": "date"
+        },
+        "roundupNearestAmount": {
+          "type": "number",
+          "description": "The nearest whole number to which transaction amounts are rounded up for micro-investing."
+        },
+        "isDailyDepositActive": {
+          "type": "boolean",
+          "description": "Indicates whether the daily auto-deposit feature is currently active for the user."
+        },
+        "dailyDepositAmount": {
+          "type": "number",
+          "description": "The fixed amount of money automatically deposited daily if the daily deposit feature is active."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "memberSinceDate",
+        "roundupNearestAmount",
+        "isDailyDepositActive",
+        "dailyDepositAmount"
+      ]
+    },
+    "Portfolio": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Portfolio",
+      "type": "object",
+      "description": "Represents a user's overall investment portfolio, summarizing total investments and returns.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Portfolio entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:1 Portfolio)"
+        },
+        "totalInvestedAmount": {
+          "type": "number",
+          "description": "The total cumulative amount of money the user has invested."
+        },
+        "currentValueAmount": {
+          "type": "number",
+          "description": "The current market value of the user's entire investment portfolio."
+        },
+        "returnsPercentage": {
+          "type": "number",
+          "description": "The overall percentage return on the user's total investment."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "totalInvestedAmount",
+        "currentValueAmount",
+        "returnsPercentage"
+      ]
+    },
+    "InvestmentAllocation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InvestmentAllocation",
+      "type": "object",
+      "description": "Details a specific investment allocation within a user's portfolio to an Asset Management Company (AMC).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the InvestmentAllocation entity."
+        },
+        "portfolioId": {
+          "type": "string",
+          "description": "Reference to Portfolio. (Relationship: Portfolio 1:N InvestmentAllocation)"
+        },
+        "amcName": {
+          "type": "string",
+          "description": "The name of the Asset Management Company for this allocation."
+        },
+        "investedAmount": {
+          "type": "number",
+          "description": "The amount invested in this specific AMC within the portfolio."
+        },
+        "percentageOfPortfolio": {
+          "type": "number",
+          "description": "The percentage this allocation represents of the total portfolio."
+        },
+        "returnsPercentage": {
+          "type": "number",
+          "description": "The percentage return achieved for this specific investment allocation."
+        }
+      },
+      "required": [
+        "id",
+        "portfolioId",
+        "amcName",
+        "investedAmount",
+        "percentageOfPortfolio",
+        "returnsPercentage"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Records individual financial transactions that contribute to a user's investments, including round-ups and lump sums.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Transaction entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Transaction)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of investment transaction (e.g., 'roundup', 'lump_sum', 'daily_deposit')."
+        },
+        "amountInvested": {
+          "type": "number",
+          "description": "The actual amount of money invested as a result of this transaction."
+        },
+        "originalSpendAmount": {
+          "type": "number",
+          "description": "The original amount of the retail transaction that triggered a round-up. Applicable only for 'roundup' type transactions."
+        },
+        "merchantName": {
+          "type": "string",
+          "description": "The name of the merchant where the original spend occurred. Applicable only for 'roundup' type transactions."
+        },
+        "merchantIcon": {
+          "type": "string",
+          "description": "An icon or emoji representing the merchant. Applicable only for 'roundup' type transactions."
+        },
+        "transactionDateTime": {
+          "type": "string",
+          "description": "The date and time when the transaction occurred.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "amountInvested",
+        "transactionDateTime"
+      ]
+    },
+    "FinancialGoal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FinancialGoal",
+      "type": "object",
+      "description": "Defines a financial goal set by the user, including target amount, current progress, and time horizon.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FinancialGoal entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N FinancialGoal)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The descriptive name of the financial goal (e.g., 'Emergency Fund', 'Dream Vacation')."
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "The total monetary amount the user aims to save for this goal."
+        },
+        "currentAmount": {
+          "type": "number",
+          "description": "The current amount of money saved towards this specific goal."
+        },
+        "timeHorizonYears": {
+          "type": "number",
+          "description": "The number of years within which the user aims to achieve this goal."
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Indicates whether the financial goal has been fully achieved."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time when the financial goal was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "targetAmount",
+        "currentAmount",
+        "timeHorizonYears",
+        "isCompleted",
+        "createdAt"
+      ]
+    },
+    "InvestmentStreak": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InvestmentStreak",
+      "type": "object",
+      "description": "Tracks a user's investment consistency streak, including current, longest, and reward points.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the InvestmentStreak entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:1 InvestmentStreak)"
+        },
+        "currentStreakCount": {
+          "type": "number",
+          "description": "The number of consecutive days the user has made an investment."
+        },
+        "longestStreakCount": {
+          "type": "number",
+          "description": "The longest investment streak achieved by the user to date."
+        },
+        "lastInvestmentDate": {
+          "type": "string",
+          "description": "The date of the user's most recent investment activity.",
+          "format": "date"
+        },
+        "totalRewardPoints": {
+          "type": "number",
+          "description": "The total accumulated reward points earned by the user from streaks and achievements."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "currentStreakCount",
+        "longestStreakCount",
+        "lastInvestmentDate",
+        "totalRewardPoints"
+      ]
+    },
+    "AchievementDefinition": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AchievementDefinition",
+      "type": "object",
+      "description": "Defines the static properties of an achievement that users can unlock within the app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AchievementDefinition entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the achievement (e.g., 'First Investment', '7 Day Streak')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief explanation of how to unlock the achievement or what it signifies."
+        },
+        "pointsAwarded": {
+          "type": "number",
+          "description": "The number of reward points granted to the user upon unlocking this achievement."
+        },
+        "icon": {
+          "type": "string",
+          "description": "A visual symbol or emoji representing the achievement."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "pointsAwarded",
+        "icon"
+      ]
+    },
+    "UserAchievement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserAchievement",
+      "type": "object",
+      "description": "Records the status of a specific achievement for a particular user, indicating if it's unlocked and when.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserAchievement entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile N:N UserAchievement)"
+        },
+        "achievementId": {
+          "type": "string",
+          "description": "Reference to AchievementDefinition. (Relationship: AchievementDefinition N:N UserAchievement)"
+        },
+        "isUnlocked": {
+          "type": "boolean",
+          "description": "Indicates whether the user has successfully unlocked this achievement."
+        },
+        "unlockedDateTime": {
+          "type": "string",
+          "description": "The date and time when the user unlocked the achievement.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "achievementId",
+        "isUnlocked"
+      ]
+    },
+    "BudgetPeriod": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BudgetPeriod",
+      "type": "object",
+      "description": "Represents a user's budget settings and spending for a specific time period, typically a month.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BudgetPeriod entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N BudgetPeriod)"
+        },
+        "periodStartDate": {
+          "type": "string",
+          "description": "The start date of the budget period.",
+          "format": "date"
+        },
+        "periodEndDate": {
+          "type": "string",
+          "description": "The end date of the budget period.",
+          "format": "date"
+        },
+        "monthlyLimitAmount": {
+          "type": "number",
+          "description": "The total amount of money budgeted by the user for this period."
+        },
+        "totalSpentAmount": {
+          "type": "number",
+          "description": "The total amount of money spent across all categories during this budget period."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "periodStartDate",
+        "periodEndDate",
+        "monthlyLimitAmount",
+        "totalSpentAmount"
+      ]
+    },
+    "BudgetCategorySummary": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BudgetCategorySummary",
+      "type": "object",
+      "description": "Summarizes the total amount spent within a specific expense category for a given budget period.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BudgetCategorySummary entity."
+        },
+        "budgetId": {
+          "type": "string",
+          "description": "Reference to BudgetPeriod. (Relationship: BudgetPeriod 1:N BudgetCategorySummary)"
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "The name of the expense category (e.g., 'Food & Dining', 'Shopping')."
+        },
+        "spentAmount": {
+          "type": "number",
+          "description": "The total amount of money spent in this category during the associated budget period."
+        }
+      },
+      "required": [
+        "id",
+        "budgetId",
+        "categoryName",
+        "spentAmount"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user-specific data, personal settings, and application preferences. The document ID `{userId}` matches Firebase Authentication's UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/portfolio",
+        "definition": {
+          "entityName": "Portfolio",
+          "schema": {
+            "$ref": "#/backend/entities/Portfolio"
+          },
+          "description": "Represents a user's overall investment portfolio, acting as a singleton subcollection for a 1:1 relationship with UserProfile. The document ID is fixed to 'portfolio'. Includes denormalized 'userId' field for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/portfolio/investment_allocations/{allocationId}",
+        "definition": {
+          "entityName": "InvestmentAllocation",
+          "schema": {
+            "$ref": "#/backend/entities/InvestmentAllocation"
+          },
+          "description": "Details a specific investment allocation within a user's portfolio to an Asset Management Company (AMC). Includes denormalized 'userId' field for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            },
+            {
+              "name": "allocationId",
+              "description": "The unique identifier for the InvestmentAllocation entity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Records individual financial transactions that contribute to a user's investments. The 'userId' field is explicitly present in the document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            },
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the Transaction entity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/financial_goals/{goalId}",
+        "definition": {
+          "entityName": "FinancialGoal",
+          "schema": {
+            "$ref": "#/backend/entities/FinancialGoal"
+          },
+          "description": "Defines a financial goal set by the user. The 'userId' field is explicitly present in the document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier for the FinancialGoal entity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/investment_streak",
+        "definition": {
+          "entityName": "InvestmentStreak",
+          "schema": {
+            "$ref": "#/backend/entities/InvestmentStreak"
+          },
+          "description": "Tracks a user's investment consistency streak, acting as a singleton subcollection for a 1:1 relationship with UserProfile. The document ID is fixed to 'streak'. The 'userId' field is explicitly present in the document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/achievement_definitions/{achievementId}",
+        "definition": {
+          "entityName": "AchievementDefinition",
+          "schema": {
+            "$ref": "#/backend/entities/AchievementDefinition"
+          },
+          "description": "Defines the static properties of an achievement. This is a global, read-only collection accessible by all authenticated users.",
+          "params": [
+            {
+              "name": "achievementId",
+              "description": "The unique identifier for the AchievementDefinition entity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/user_achievements/{userAchievementId}",
+        "definition": {
+          "entityName": "UserAchievement",
+          "schema": {
+            "$ref": "#/backend/entities/UserAchievement"
+          },
+          "description": "Records the status of a specific achievement for a particular user. The 'userId' field is explicitly present in the document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            },
+            {
+              "name": "userAchievementId",
+              "description": "The unique identifier for the UserAchievement entity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/budget_periods/{budgetPeriodId}",
+        "definition": {
+          "entityName": "BudgetPeriod",
+          "schema": {
+            "$ref": "#/backend/entities/BudgetPeriod"
+          },
+          "description": "Represents a user's budget settings and spending for a specific time period. The 'userId' field is explicitly present in the document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            },
+            {
+              "name": "budgetPeriodId",
+              "description": "The unique identifier for the BudgetPeriod entity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/budget_periods/{budgetPeriodId}/budget_category_summaries/{summaryId}",
+        "definition": {
+          "entityName": "BudgetCategorySummary",
+          "schema": {
+            "$ref": "#/backend/entities/BudgetCategorySummary"
+          },
+          "description": "Summarizes the total amount spent within a specific expense category for a given budget period. Includes denormalized 'userId' field for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching Firebase Authentication's UID."
+            },
+            {
+              "name": "budgetPeriodId",
+              "description": "The unique identifier for the parent BudgetPeriod entity."
+            },
+            {
+              "name": "summaryId",
+              "description": "The unique identifier for the BudgetCategorySummary entity."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for Buzzit is designed with a strong emphasis on Authorization Independence and Query-Accurate Permissions (QAPs) to ensure security, scalability, and ease of debugging. All user-specific data is organized hierarchically under a `/users/{userId}` top-level collection. This approach ensures that a user's data is path-segregated, naturally aligning with Firebase Authentication's `request.auth.uid` for granular access control.\n\n**Authorization Independence (CRITICAL):**\nTo avoid complex and potentially insecure `get()` calls in security rules, crucial authorization context (`userId`) is denormalized into subcollection documents. Specifically:\n\n1.  **InvestmentAllocation:** Although conceptually a sub-document of a user's `Portfolio`, each `InvestmentAllocation` document will explicitly contain the `userId` of the owning user. This means when a user attempts to access or modify an `InvestmentAllocation`, the security rules can directly check `request.auth.uid == resource.data.userId` without needing to fetch the parent `Portfolio` document.\n2.  **BudgetCategorySummary:** Similarly, each `BudgetCategorySummary` document, nested under a `BudgetPeriod`, will also include the `userId` of the owning user. This allows direct `userId` validation, making rules for category summaries independent of their parent `BudgetPeriod`'s ownership.\n\nThis denormalization strategy is paramount. It ensures that operations like batch writes or transactions on subcollection documents can be evaluated atomically and efficiently, as they do not incur the cost or complexity of reading parent documents for authorization checks. This minimizes potential race conditions and simplifies security rule logic significantly.\n\n**Query-Accurate Permissions (QAPs) & Structural Segregation:**\n\n1.  **Path-Based Ownership:** The primary strategy for QAPs is structural segregation. By placing all private user-generated content (e.g., `UserProfile`, `Portfolio`, `Transactions`, `FinancialGoals`, `InvestmentStreak`, `UserAchievement`, `BudgetPeriod`, `BudgetCategorySummary`) under `/users/{userId}/...`, the `userId` in the path directly maps to the authenticated user's ID (`request.auth.uid`). This means that any `list` operation on these collections will automatically be limited to the calling user's data because the Firestore security rules will enforce `request.auth.uid == userId` for read access to the specific path. This inherently prevents unauthorized `list` queries from returning data belonging to other users, thus satisfying QAPs.\n2.  **Global Read-Only Data:** The `AchievementDefinition` entity, being static and global, is placed in a top-level collection `/achievement_definitions/{achievementId}`. This segregates public, read-only data from private user data. Security rules for this collection can simply allow all authenticated users to read, fulfilling QAPs for global data without mixing security postures. There is no concept of drafts or private versions for these definitions, so a single collection is sufficient and secure.\n\nThis design prioritizes a clear, predictable, and robust security model. Each document's authorization intent is explicit either through its path or denormalized fields, leading to highly debuggable and performant security rules."
+  }
+}
