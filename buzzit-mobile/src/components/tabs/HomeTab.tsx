@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   Pressable,
+  ScrollView,
   StyleSheet,
   Switch,
   Text,
@@ -10,57 +11,41 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
-  BarChart3,
+  Car,
+  Coffee,
   Edit2,
   Plus,
   Receipt,
   RefreshCcw,
-  ShieldCheck,
-  TrendingUp,
-  Zap,
+  ShoppingBag,
+  Utensils,
+  Wallet,
 } from 'lucide-react-native';
 import { useBuzzit } from '../../lib/store';
-import { LineChartPoint, PortfolioLineChart } from '../charts/SvgCharts';
+import { CircularProgressRing, WaveSparkline } from '../charts/SvgCharts';
 
-type Timeframe = '1D' | '1W' | '1M' | '6M' | '1Y' | 'ALL';
-const TIMEFRAMES: Timeframe[] = ['1D', '1W', '1M', '6M', '1Y', 'ALL'];
-
-const MERCHANT_ICONS: Record<string, string> = {
-  Amazon: '🛒',
-  Starbucks: '☕',
-  Zomato: '🍔',
-  Swiggy: '🥡',
-  Uber: '🚗',
-  'Google Pay': '💳',
-  PhonePe: '📲',
-  Paytm: '💠',
-  'Bank Spend': '🏦',
-};
-
-function generateMockData(timeframe: Timeframe, baseInvested: number): LineChartPoint[] {
-  const labelsMap: Record<Timeframe, string[]> = {
-    '1D': ['9AM', '11AM', '1PM', '3PM', '5PM', 'NOW'],
-    '1W': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    '1M': ['W1', 'W2', 'W3', 'W4'],
-    '6M': ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
-    '1Y': ['Q1', 'Q2', 'Q3', 'Q4'],
-    ALL: ['2022', '2023', '2024', '2025'],
-  };
-
-  const labels = labelsMap[timeframe];
-  return labels.map((label, idx) => {
-    const progress = (idx + 1) / labels.length;
-    const invested = Math.round(baseInvested * (0.7 + 0.3 * progress));
-    const gainFactor = 1.15 + progress * 0.1 + Math.sin(idx + 1) * 0.02;
-    return {
-      label,
-      value: Math.round(invested * gainFactor),
-      invested,
-    };
-  });
+function getMerchantStyle(merchant: string): {
+  color: string;
+  bg: string;
+  Icon: React.ComponentType<{ size?: number; color?: string }>;
+} {
+  const m = merchant.toLowerCase();
+  if (m.includes('zomato') || m.includes('swiggy') || m.includes('food')) {
+    return { color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', Icon: Utensils };
+  }
+  if (m.includes('uber') || m.includes('ola') || m.includes('rapido')) {
+    return { color: '#22C55E', bg: 'rgba(34,197,94,0.15)', Icon: Car };
+  }
+  if (m.includes('starbucks') || m.includes('cafe') || m.includes('coffee')) {
+    return { color: '#9CA3AF', bg: 'rgba(156,163,175,0.15)', Icon: Coffee };
+  }
+  if (m.includes('amazon') || m.includes('flipkart') || m.includes('shop')) {
+    return { color: '#EC489A', bg: 'rgba(236,72,154,0.15)', Icon: ShoppingBag };
+  }
+  return { color: '#E5E7EB', bg: 'rgba(229,231,235,0.12)', Icon: Wallet };
 }
 
-export const HomeTab = () => {
+export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
   const {
     portfolio,
     roundUps,
@@ -72,31 +57,26 @@ export const HomeTab = () => {
     dailyDepositAmount,
     setDailyDepositAmount,
     pendingInvestment,
+    roundupNearest,
+    setRoundupNearest,
     notificationAccessEnabled,
     smsPermissionGranted,
     syncSmsNow,
     setActiveTab,
+    showToast,
     t,
   } = useBuzzit();
 
-  const [showChart, setShowChart] = useState(false);
-  const [selectedTimeframe, setSelectedTimeframe] = useState<Timeframe>('1W');
   const [depositModalOpen, setDepositModalOpen] = useState(false);
   const [tempAmount, setTempAmount] = useState(dailyDepositAmount.toString());
   const [addMoneyOpen, setAddMoneyOpen] = useState(false);
-  const [addMoneyInput, setAddMoneyInput] = useState('500');
+  const [addMoneyInput, setAddMoneyInput] = useState('100');
 
-  // Log Spend / Paste Alert Modal
   const [logSpendOpen, setLogSpendOpen] = useState(false);
   const [logMode, setLogMode] = useState<'entry' | 'paste'>('entry');
   const [spendAmountInput, setSpendAmountInput] = useState('');
   const [spendMerchantInput, setSpendMerchantInput] = useState('');
   const [pasteAlertInput, setPasteAlertInput] = useState('');
-
-  const performanceData = useMemo(
-    () => generateMockData(selectedTimeframe, portfolio.totalInvested),
-    [selectedTimeframe, portfolio.totalInvested]
-  );
 
   const handleSaveDeposit = () => {
     const val = parseInt(tempAmount, 10);
@@ -133,209 +113,184 @@ export const HomeTab = () => {
     }
   };
 
-  const isProfitable = portfolio.currentValue >= portfolio.totalInvested;
-  const chartLineColor = isProfitable ? '#10b981' : '#ef4444';
+  const handleToggle2x = () => {
+    const next = roundupNearest === 20 ? 10 : 20;
+    setRoundupNearest(next);
+    showToast(`Round-Up Step: ₹${next}`, next === 20 ? '2x Round-Up boost active!' : 'Standard ₹10 step active.');
+  };
+
+  const returnsAmount = portfolio.currentValue - portfolio.totalInvested;
   const collectedToday = roundUps.reduce((acc, r) => acc + r.invested, 0);
   const autoDetectReady = notificationAccessEnabled || smsPermissionGranted;
+  const pendingPct = Math.min(pendingInvestment, 100);
+  const remainingToSweep = Math.max(100 - pendingInvestment, 0);
 
   return (
-    <View style={styles.container}>
-      {/* Portfolio Hero Card */}
-      <LinearGradient
-        colors={['#e5e7eb', '#9ca3af', '#6b7280']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.heroCard}
-      >
-        <View style={styles.heroTopRow}>
-          <View>
-            <Text style={styles.heroLabel}>{t('total_portfolio')}</Text>
-            <Text style={styles.heroAmount}>₹{portfolio.currentValue.toLocaleString()}</Text>
-          </View>
-          <View style={styles.heroRight}>
-            <View style={styles.returnsPill}>
-              <TrendingUp size={12} color="#000" />
-              <Text style={styles.returnsPillText}>+{portfolio.returnsPercent}%</Text>
-            </View>
-            <Pressable style={styles.chartToggle} onPress={() => setShowChart(!showChart)}>
-              <BarChart3 size={12} color="rgba(0,0,0,0.55)" />
-              <Text style={styles.chartToggleText}>
-                {showChart ? 'CLOSE CHART' : 'SHOW CHART'}
-              </Text>
-            </Pressable>
+    <View style={styles.root}>
+      {/* Hero Wallet & Inline Action Pills */}
+      <View style={styles.heroWrap}>
+        <View style={styles.heroHeaderRow}>
+          <Text style={styles.eyebrowMuted}>YOUR WEALTH WALLET</Text>
+          <View style={styles.emeraldPill}>
+            <Text style={styles.emeraldPillText}>+{portfolio.returnsPercent}% XIRR</Text>
           </View>
         </View>
 
-        {showChart && (
-          <View style={styles.chartSection}>
-            <View style={styles.tfRow}>
-              {TIMEFRAMES.map((tf) => (
-                <Pressable
-                  key={tf}
-                  onPress={() => setSelectedTimeframe(tf)}
-                  style={[styles.tfPill, selectedTimeframe === tf && styles.tfPillActive]}
-                >
-                  <Text style={[styles.tfText, selectedTimeframe === tf && styles.tfTextActive]}>
-                    {tf}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-            <PortfolioLineChart data={performanceData} lineColor={chartLineColor} />
-          </View>
-        )}
-
-        <View style={styles.heroBottomGrid}>
-          <View style={styles.heroStatCol}>
-            <Text style={styles.heroStatLabel}>{t('invested')}</Text>
-            <Text style={styles.heroStatValue}>₹{portfolio.totalInvested.toLocaleString()}</Text>
-          </View>
-          <View style={styles.heroStatCol}>
-            <Text style={styles.heroStatLabel}>{t('returns')}</Text>
-            <Text style={styles.heroStatValue}>
-              +₹{(portfolio.currentValue - portfolio.totalInvested).toLocaleString()}
-            </Text>
-          </View>
-        </View>
-      </LinearGradient>
-
-      {/* Portfolio Holdings & Pending Investment */}
-      <View style={styles.glassCard}>
-        <View style={styles.holdingsRow}>
-          <View style={styles.holdingsLeft}>
-            <View style={styles.iconBox}>
-              <ShieldCheck size={20} color="rgba(255,255,255,0.7)" />
-            </View>
-            <View>
-              <Text style={styles.holdingsTitle}>{t('portfolio_holdings')}</Text>
-              <Pressable onPress={() => !autoDetectReady && setActiveTab('profile')}>
-                <Text style={[styles.holdingsSub, autoDetectReady && styles.holdingsSubActive]}>
-                  {autoDetectReady
-                    ? `Auto-Detect Active (${[
-                        smsPermissionGranted ? 'SMS' : null,
-                        notificationAccessEnabled ? 'Notif' : null,
-                      ]
-                        .filter(Boolean)
-                        .join(' + ')})`
-                    : 'Tap to configure Auto-Detect in Profile'}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-          <Text style={styles.holdingsVal}>₹{portfolio.currentValue.toLocaleString()}</Text>
+        <View style={styles.balanceRow}>
+          <Text style={styles.balanceBig}>
+            {hideBalance ? '₹ •••••' : `₹${portfolio.currentValue.toLocaleString()}`}
+          </Text>
+          <Text style={styles.returnsSub}>
+            {hideBalance ? '↑ Hidden' : `↑ +₹${returnsAmount.toLocaleString()} returns`}
+          </Text>
         </View>
 
-        <View style={styles.pendingWrap}>
-          <View style={styles.pendingHeader}>
-            <View style={styles.pendingLabelRow}>
-              <Zap size={12} color="rgba(255,255,255,0.5)" />
-              <Text style={styles.pendingLabel}>{t('pending_investment')} (AUTO-SWEEPS AT ₹100)</Text>
-            </View>
-            <Text style={styles.pendingRatio}>₹{pendingInvestment}/₹100</Text>
-          </View>
-          <View style={styles.progressTrack}>
-            <View
-              style={[
-                styles.progressFill,
-                { width: `${Math.min(pendingInvestment, 100)}%` },
-              ]}
-            />
-          </View>
+        <View style={styles.actionPillsRow}>
+          <Pressable style={styles.primaryPillWrap} onPress={() => setAddMoneyOpen(true)}>
+            <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.primaryPill}>
+              <Plus size={14} color="#000" />
+              <Text style={styles.primaryPillText}>Add ₹100</Text>
+            </LinearGradient>
+          </Pressable>
+
+          <Pressable style={styles.ghostPill} onPress={() => setLogSpendOpen(true)}>
+            <Receipt size={14} color="#fff" />
+            <Text style={styles.ghostPillText}>Log Spend</Text>
+          </Pressable>
+
+          <Pressable
+            style={[styles.boostCircle, roundupNearest === 20 && styles.boostCircleActive]}
+            onPress={handleToggle2x}
+          >
+            <Text style={[styles.boostText, roundupNearest === 20 && styles.boostTextActive]}>2x</Text>
+          </Pressable>
         </View>
       </View>
 
-      {/* Recent Activity */}
-      <View style={styles.sectionGap}>
-        <View style={styles.activityHeader}>
-          <Text style={styles.sectionEyebrow}>{t('recent_activity')}</Text>
-          <View style={styles.activityRightRow}>
-            {smsPermissionGranted && (
-              <Pressable onPress={() => void syncSmsNow()} style={styles.syncChip}>
-                <RefreshCcw size={10} color="#fff" />
-                <Text style={styles.syncChipText}>SYNC SMS</Text>
-              </Pressable>
-            )}
-            <Text style={styles.collectedText}>₹{collectedToday} COLLECTED</Text>
-          </View>
+      {/* Wave Sparkline */}
+      <WaveSparkline pillText={`+₹${returnsAmount.toLocaleString()}`} variant="home" />
+
+      {/* Horizontal Peek Carousel */}
+      <View style={styles.carouselSection}>
+        <View style={styles.carouselHeader}>
+          <Text style={styles.eyebrowMuted}>WEALTH GOALS & AUTO-SAVE</Text>
+          <Pressable onPress={() => setActiveTab('wealthlab')}>
+            <Text style={styles.viewAllText}>View all ›</Text>
+          </Pressable>
         </View>
 
-        {roundUps.length === 0 ? (
-          <View style={styles.emptyCard}>
-            <Text style={styles.emptyText}>
-              {autoDetectReady
-                ? 'Listening for UPI & bank debit SMS/notifications. You can also tap Log Spend to record or paste a payment alert.'
-                : 'Tap Log Spend to record a payment or paste a UPI/SMS alert, or enable Auto-Detect in Profile.'}
-            </Text>
-          </View>
-        ) : (
-          roundUps.slice(0, 4).map((r) => (
-            <View key={r.id} style={styles.activityItem}>
-              <View style={styles.activityLeft}>
-                <View style={styles.merchantBadge}>
-                  <Text style={styles.merchantEmoji}>{MERCHANT_ICONS[r.merchant] || '💎'}</Text>
-                </View>
-                <View>
-                  <Text style={styles.merchantName}>{r.merchant}</Text>
-                  <Text style={styles.spendMeta}>
-                    ₹{r.spend} SPENT{r.source === 'auto' ? ' • AUTO' : ''}
-                  </Text>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.carouselList}
+        >
+          <View style={styles.peekCardPrimary}>
+            <CircularProgressRing size={54} strokeWidth={5.5} progress={pendingPct} color="#22C55E">
+              <Text style={styles.ringPct}>{pendingPct}%</Text>
+            </CircularProgressRing>
+            <View style={styles.peekBody}>
+              <View style={styles.peekTitleRow}>
+                <Text style={styles.peekTitle}>Auto-Buy Milestone</Text>
+                <View style={styles.ratioChip}>
+                  <Text style={styles.ratioChipText}>₹{pendingInvestment}/₹100</Text>
                 </View>
               </View>
-              <Text style={styles.investedPlus}>+ ₹{r.invested}</Text>
+              <Text style={styles.peekDesc}>
+                ₹{remainingToSweep} away from your next automatic ₹100 sweep!
+              </Text>
             </View>
-          ))
+          </View>
+
+          <View style={styles.peekCardSecondary}>
+            <Pressable
+              style={styles.peekSecInfo}
+              onPress={() => {
+                setTempAmount(dailyDepositAmount.toString());
+                setDepositModalOpen(true);
+              }}
+            >
+              <View style={styles.editTitleRow}>
+                <Text style={styles.peekTitle}>{t('daily_deposit')}</Text>
+                <Edit2 size={11} color="#9ca3af" />
+              </View>
+              <Text style={styles.peekSecSub}>₹{dailyDepositAmount}/day • Zero lock-in</Text>
+            </Pressable>
+            <Switch
+              value={dailyDepositActive}
+              onValueChange={setDailyDepositActive}
+              trackColor={{ false: '#262626', true: '#9ca3af' }}
+              thumbColor="#ffffff"
+            />
+          </View>
+        </ScrollView>
+      </View>
+
+      {/* Obsidian Bottom Sheet */}
+      <View style={styles.bottomSheet}>
+        <View style={styles.dragHandle} />
+
+        <View style={styles.sheetHeader}>
+          <Text style={styles.sheetTitle}>Today&apos;s Spare Change</Text>
+          <View style={styles.sheetHeaderRight}>
+            {smsPermissionGranted && (
+              <Pressable onPress={() => void syncSmsNow()} style={styles.syncMiniBtn}>
+                <RefreshCcw size={11} color="#fff" />
+                <Text style={styles.syncMiniText}>Sync</Text>
+              </Pressable>
+            )}
+            <View style={styles.emeraldPill}>
+              <Text style={styles.emeraldPillText}>+₹{collectedToday} collected</Text>
+            </View>
+          </View>
+        </View>
+
+        {!autoDetectReady && (
+          <Pressable style={styles.setupBanner} onPress={() => setActiveTab('profile')}>
+            <Text style={styles.setupBannerText}>
+              Tap to enable SMS & Notification Auto-Detect in Profile ›
+            </Text>
+          </Pressable>
         )}
-      </View>
 
-      {/* Primary CTA Buttons */}
-      <View style={styles.ctaRow}>
-        <Pressable style={styles.ctaPrimaryWrap} onPress={() => setAddMoneyOpen(true)}>
-          <LinearGradient
-            colors={['#e5e7eb', '#9ca3af', '#6b7280']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.ctaPrimary}
-          >
-            <Plus size={16} color="#000" />
-            <Text style={styles.ctaPrimaryText}>{t('add_money')}</Text>
-          </LinearGradient>
-        </Pressable>
-
-        <Pressable style={styles.ctaOutline} onPress={() => setLogSpendOpen(true)}>
-          <Receipt size={15} color="#fff" />
-          <Text style={styles.ctaOutlineText}>LOG SPEND</Text>
-        </Pressable>
-      </View>
-
-      {/* Daily Auto-Deposit Card */}
-      <View style={styles.depositCard}>
-        <Pressable
-          style={styles.depositLeft}
-          onPress={() => {
-            setTempAmount(dailyDepositAmount.toString());
-            setDepositModalOpen(true);
-          }}
-        >
-          <View style={styles.roundIcon}>
-            <RefreshCcw size={16} color="rgba(255,255,255,0.5)" />
-          </View>
-          <View>
-            <View style={styles.depositTitleRow}>
-              <Text style={styles.depositTitle}>{t('daily_deposit')}</Text>
-              <Edit2 size={12} color="rgba(255,255,255,0.4)" />
+        <View style={styles.groupedList}>
+          {roundUps.length === 0 ? (
+            <View style={styles.emptyRow}>
+              <Text style={styles.emptyText}>
+                No round-ups recorded yet. Tap Log Spend or make a UPI payment to see live round-ups here.
+              </Text>
             </View>
-            <Text style={styles.depositSub}>₹{dailyDepositAmount}/DAY • AUTOMATED</Text>
-          </View>
-        </Pressable>
-        <Switch
-          value={dailyDepositActive}
-          onValueChange={setDailyDepositActive}
-          trackColor={{ false: '#262626', true: '#9ca3af' }}
-          thumbColor="#ffffff"
-        />
+          ) : (
+            roundUps.slice(0, 5).map((r, idx) => {
+              const meta = getMerchantStyle(r.merchant);
+              const Icon = meta.Icon;
+              const ringPct = Math.min(Math.round((r.invested / Math.max(roundupNearest, 1)) * 100), 100);
+              return (
+                <View
+                  key={r.id}
+                  style={[styles.txRow, idx < Math.min(roundUps.length, 5) - 1 && styles.txDivider]}
+                >
+                  <View style={styles.txLeft}>
+                    <CircularProgressRing size={44} strokeWidth={3} progress={ringPct} color={meta.color}>
+                      <View style={[styles.txIconInner, { backgroundColor: meta.bg }]}>
+                        <Icon size={16} color={meta.color} />
+                      </View>
+                    </CircularProgressRing>
+                    <View>
+                      <Text style={styles.txMerchant}>{r.merchant}</Text>
+                      <Text style={styles.txMeta}>
+                        ₹{r.spend} spend → {r.source === 'auto' ? 'Auto Round-Up' : 'Manual'}
+                      </Text>
+                    </View>
+                  </View>
+                  <Text style={styles.txPlus}>+₹{r.invested}</Text>
+                </View>
+              );
+            })
+          )}
+        </View>
       </View>
 
-      {/* Log Spend / Paste Alert Modal */}
+      {/* Log Spend Modal */}
       <Modal visible={logSpendOpen} transparent animationType="fade">
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
@@ -465,203 +420,180 @@ export const HomeTab = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { gap: 18, paddingBottom: 24 },
-  heroCard: { borderRadius: 34, padding: 24 },
-  heroTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  heroLabel: {
-    color: 'rgba(0,0,0,0.55)',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1.8,
+  root: { flex: 1 },
+  heroWrap: { paddingHorizontal: 16, paddingTop: 10, gap: 12 },
+  heroHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  eyebrowMuted: {
+    color: '#9ca3af',
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
-  heroAmount: { color: '#000', fontSize: 34, fontWeight: '900', marginTop: 4 },
-  heroRight: { alignItems: 'flex-end', gap: 8 },
-  returnsPill: {
+  emeraldPill: {
+    backgroundColor: 'rgba(34,197,94,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(34,197,94,0.3)',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  emeraldPillText: { color: '#22c55e', fontSize: 11, fontWeight: '800' },
+  balanceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
+  balanceBig: { color: '#ffffff', fontSize: 38, fontWeight: '900', letterSpacing: -1 },
+  returnsSub: { color: '#9ca3af', fontSize: 12, fontWeight: '600' },
+  actionPillsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  primaryPillWrap: { flex: 1 },
+  primaryPill: {
+    height: 40,
+    borderRadius: 999,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(0,0,0,0.12)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    justifyContent: 'center',
+    gap: 6,
+  },
+  primaryPillText: { color: '#000', fontSize: 12, fontWeight: '900' },
+  ghostPill: {
+    flex: 1,
+    height: 40,
     borderRadius: 999,
-  },
-  returnsPillText: { color: '#000', fontSize: 10, fontWeight: '900' },
-  chartToggle: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  chartToggleText: { color: 'rgba(0,0,0,0.55)', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
-  chartSection: {
-    marginTop: 16,
-    paddingTop: 16,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(0,0,0,0.08)',
-    gap: 12,
-  },
-  tfRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 4 },
-  tfPill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: 'rgba(0,0,0,0.06)',
-  },
-  tfPillActive: { backgroundColor: '#000' },
-  tfText: { fontSize: 9, fontWeight: '900', color: 'rgba(0,0,0,0.45)' },
-  tfTextActive: { color: '#fff' },
-  heroBottomGrid: {
-    flexDirection: 'row',
-    marginTop: 20,
-    paddingTop: 18,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(0,0,0,0.1)',
-  },
-  heroStatCol: { flex: 1 },
-  heroStatLabel: {
-    color: 'rgba(0,0,0,0.55)',
-    fontSize: 9,
-    fontWeight: '900',
-    letterSpacing: 1.4,
-    textTransform: 'uppercase',
-  },
-  heroStatValue: { color: '#000', fontSize: 17, fontWeight: '900', marginTop: 2 },
-  glassCard: {
-    backgroundColor: 'rgba(20,20,20,0.9)',
-    borderRadius: 30,
-    padding: 20,
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.07)',
-    gap: 14,
+    borderColor: 'rgba(255,255,255,0.15)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
   },
-  holdingsRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  holdingsLeft: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1, paddingRight: 8 },
-  iconBox: {
+  ghostPillText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+  boostCircle: {
     width: 40,
     height: 40,
-    borderRadius: 14,
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: 'rgba(255,255,255,0.15)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  holdingsTitle: { color: '#fff', fontSize: 12, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  holdingsSub: { color: '#f59e0b', fontSize: 10, fontWeight: '700', marginTop: 2 },
-  holdingsSubActive: { color: '#22c55e' },
-  holdingsVal: { color: '#fff', fontSize: 14, fontWeight: '900' },
-  pendingWrap: { gap: 8 },
-  pendingHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  pendingLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1, paddingRight: 6 },
-  pendingLabel: {
-    color: '#808080',
-    fontSize: 9,
-    fontWeight: '900',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+  boostCircleActive: { backgroundColor: '#e5e7eb', borderColor: '#e5e7eb' },
+  boostText: { color: '#fff', fontSize: 12, fontWeight: '900' },
+  boostTextActive: { color: '#000' },
+  carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
+  carouselHeader: {
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  pendingRatio: { color: '#fff', fontSize: 10, fontWeight: '900' },
-  progressTrack: {
-    height: 6,
-    backgroundColor: 'rgba(255,255,255,0.06)',
+  viewAllText: { color: '#9ca3af', fontSize: 12, fontWeight: '700' },
+  carouselList: { paddingHorizontal: 16, gap: 12 },
+  peekCardPrimary: {
+    width: 296,
+    backgroundColor: '#141414',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 24,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  ringPct: { color: '#fff', fontSize: 11, fontWeight: '900' },
+  peekBody: { flex: 1, gap: 4 },
+  peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6 },
+  peekTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  ratioChip: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: 999,
-    overflow: 'hidden',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
   },
-  progressFill: { height: '100%', backgroundColor: '#fff', borderRadius: 999 },
-  sectionGap: { gap: 10 },
-  activityHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 4 },
-  activityRightRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  syncChip: {
+  ratioChipText: { color: '#e5e7eb', fontSize: 10, fontWeight: '800' },
+  peekDesc: { color: '#808080', fontSize: 11, lineHeight: 15 },
+  peekCardSecondary: {
+    width: 230,
+    backgroundColor: '#1c1c1c',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 24,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  peekSecInfo: { flex: 1 },
+  editTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  peekSecSub: { color: '#9ca3af', fontSize: 11, fontWeight: '600', marginTop: 3 },
+  bottomSheet: {
+    flex: 1,
+    backgroundColor: '#0d0d0d',
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.09)',
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 28,
+    gap: 14,
+  },
+  dragHandle: {
+    width: 40,
+    height: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignSelf: 'center',
+  },
+  sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sheetTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  sheetHeaderRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  syncMiniBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 8,
+    paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 999,
     backgroundColor: 'rgba(255,255,255,0.08)',
   },
-  syncChipText: { color: '#fff', fontSize: 8, fontWeight: '900' },
-  sectionEyebrow: {
-    color: '#808080',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 2,
-    textTransform: 'uppercase',
-  },
-  collectedText: { color: '#fff', fontSize: 10, fontWeight: '900' },
-  emptyCard: {
-    backgroundColor: 'rgba(20,20,20,0.65)',
-    borderRadius: 24,
-    padding: 18,
+  syncMiniText: { color: '#fff', fontSize: 10, fontWeight: '800' },
+  setupBanner: {
+    backgroundColor: 'rgba(245,158,11,0.1)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.06)',
+    borderColor: 'rgba(245,158,11,0.25)',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
   },
-  emptyText: { color: '#808080', fontSize: 12, fontWeight: '600', textAlign: 'center', lineHeight: 18 },
-  activityItem: {
-    backgroundColor: 'rgba(20,20,20,0.9)',
+  setupBannerText: { color: '#f59e0b', fontSize: 11, fontWeight: '700', textAlign: 'center' },
+  groupedList: {
+    backgroundColor: '#141414',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
     borderRadius: 24,
+    overflow: 'hidden',
+  },
+  emptyRow: { padding: 20 },
+  emptyText: { color: '#808080', fontSize: 12, textAlign: 'center', lineHeight: 18 },
+  txRow: {
     padding: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.06)',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  activityLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  merchantBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  merchantEmoji: { fontSize: 20 },
-  merchantName: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  spendMeta: { color: '#808080', fontSize: 10, fontWeight: '700', marginTop: 2 },
-  investedPlus: { color: '#fff', fontSize: 13, fontWeight: '900' },
-  ctaRow: { flexDirection: 'row', gap: 12 },
-  ctaPrimaryWrap: { flex: 1 },
-  ctaPrimary: {
-    height: 52,
+  txDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.07)' },
+  txLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  txIconInner: {
+    width: 32,
+    height: 32,
     borderRadius: 999,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  ctaPrimaryText: { color: '#000', fontSize: 11, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  ctaOutline: {
-    flex: 1,
-    height: 52,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  ctaOutlineText: { color: '#fff', fontSize: 11, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  depositCard: {
-    backgroundColor: 'rgba(255,255,255,0.02)',
-    borderRadius: 30,
-    padding: 20,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: 'rgba(255,255,255,0.12)',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  depositLeft: { flexDirection: 'row', alignItems: 'center', gap: 14, flex: 1 },
-  roundIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.06)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  depositTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  depositTitle: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  depositSub: { color: '#808080', fontSize: 10, fontWeight: '900', marginTop: 2 },
+  txMerchant: { color: '#fff', fontSize: 14, fontWeight: '800' },
+  txMeta: { color: '#808080', fontSize: 11, marginTop: 1 },
+  txPlus: { color: '#22c55e', fontSize: 14, fontWeight: '900' },
   modalBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.75)',

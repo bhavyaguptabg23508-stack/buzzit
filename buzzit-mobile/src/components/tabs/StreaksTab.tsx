@@ -1,178 +1,319 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { CheckCircle2, Flame, Star, Trophy } from 'lucide-react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Award, CheckCircle2, Flame, Lock, Star, Trophy, Zap } from 'lucide-react-native';
 import { useBuzzit } from '../../lib/store';
+import { CircularProgressRing, WaveSparkline } from '../charts/SvgCharts';
 
 export const StreaksTab = () => {
   const { streak } = useBuzzit();
 
+  const unlockedList = streak.achievements.filter((a) => a.unlocked);
+  const lockedList = streak.achievements.filter((a) => !a.unlocked);
+  const unlockedPct = Math.round(
+    (unlockedList.length / Math.max(streak.achievements.length, 1)) * 100
+  );
+
+  const ringColors = ['#22C55E', '#E5E7EB', '#F59E0B'];
+
   return (
-    <View style={styles.container}>
-      <View style={styles.heroCard}>
-        <View style={styles.circleWrap}>
-          <View style={styles.flameCircle}>
-            <Flame size={48} color="#000" />
-          </View>
-          <View style={styles.badgeCount}>
-            <Text style={styles.badgeCountText}>x{streak.currentStreak}</Text>
+    <View style={styles.root}>
+      {/* Streak Hero Summary */}
+      <View style={styles.heroWrap}>
+        <View style={styles.heroHeaderRow}>
+          <Text style={styles.eyebrowMuted}>{streak.currentStreak} DAY BULL STREAK</Text>
+          <View style={styles.emeraldPill}>
+            <Text style={styles.emeraldPillText}>x{streak.currentStreak} Multiplier</Text>
           </View>
         </View>
 
-        <View style={styles.titleGroup}>
-          <Text style={styles.streakTitle}>{streak.currentStreak} DAY STREAK</Text>
-          <Text style={styles.streakSub}>CONSISTENCY IS THE NEW WEALTH.</Text>
+        <View style={styles.pointsRow}>
+          <Text style={styles.pointsBig}>{streak.totalRewardPoints.toLocaleString()} pts</Text>
+          <Text style={styles.pointsSub}>Consistency compounds wealth</Text>
         </View>
 
-        <View style={styles.pointsPill}>
-          <Star size={14} color="#fff" fill="#fff" />
-          <Text style={styles.pointsText}>{streak.totalRewardPoints} REWARD POINTS</Text>
-        </View>
-
-        <View style={styles.statsRow}>
-          <View style={styles.statCol}>
-            <Text style={styles.statLabel}>LONGEST</Text>
-            <Text style={styles.statVal}>{streak.longestStreak} DAYS</Text>
+        <View style={styles.pillsRow}>
+          <View style={styles.ghostPill}>
+            <Trophy size={14} color="#F59E0B" />
+            <Text style={styles.ghostPillText}>Longest: {streak.longestStreak} Days</Text>
           </View>
-          <View style={styles.divider} />
-          <View style={styles.statCol}>
-            <Text style={styles.statLabel}>RANK</Text>
-            <Text style={styles.statVal}>PRO SCOUT</Text>
-          </View>
+          <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.silverPill}>
+            <Award size={14} color="#000" />
+            <Text style={styles.silverPillText}>Pro Scout</Text>
+          </LinearGradient>
         </View>
       </View>
 
-      <View style={styles.achSection}>
-        <View style={styles.achHeader}>
-          <Trophy size={15} color="#808080" />
-          <Text style={styles.achTitle}>ACHIEVEMENTS</Text>
+      <WaveSparkline pillText="+300 pts" variant="streaks" />
+
+      {/* Horizontal Peek Carousel */}
+      <View style={styles.carouselSection}>
+        <View style={styles.carouselHeader}>
+          <Text style={styles.eyebrowMuted}>STREAK MILESTONES</Text>
+          <Text style={styles.viewAllText}>
+            {unlockedList.length} / {streak.achievements.length} Unlocked ›
+          </Text>
         </View>
 
-        {streak.achievements.map((ach, idx) => (
-          <View
-            key={idx}
-            style={[styles.achCard, !ach.unlocked && styles.achLocked]}
-          >
-            <View style={styles.achLeft}>
-              <View style={[styles.achIconBox, !ach.unlocked && styles.achIconLocked]}>
-                <Text style={styles.achEmoji}>{ach.icon}</Text>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.carouselList}
+        >
+          <View style={styles.peekCardPrimary}>
+            <CircularProgressRing size={54} strokeWidth={5.5} progress={unlockedPct} color="#22C55E">
+              <Text style={styles.ringPct}>{unlockedPct}%</Text>
+            </CircularProgressRing>
+            <View style={styles.peekBody}>
+              <View style={styles.peekTitleRow}>
+                <Text style={styles.peekTitle}>Achievements</Text>
+                <View style={styles.ratioChip}>
+                  <Text style={styles.ratioChipText}>
+                    {unlockedList.length} / {streak.achievements.length}
+                  </Text>
+                </View>
               </View>
-              <View>
-                <Text style={styles.achName}>{ach.name}</Text>
-                <Text style={styles.achPts}>+{ach.points} POINTS</Text>
-              </View>
+              <Text style={styles.peekDesc}>Keep investing daily to unlock your next tier</Text>
             </View>
-            {ach.unlocked ? (
-              <CheckCircle2 size={22} color="#fff" />
-            ) : (
-              <View style={styles.pendingRing} />
-            )}
           </View>
-        ))}
+
+          <View style={styles.peekCardSecondary}>
+            <View>
+              <Text style={styles.peekTitle}>Reward Points</Text>
+              <Text style={styles.ptsGreen}>{streak.totalRewardPoints.toLocaleString()} pts earned</Text>
+            </View>
+            <View style={styles.starIconCircle}>
+              <Star size={16} color="#22C55E" fill="#22C55E" />
+            </View>
+          </View>
+        </ScrollView>
+      </View>
+
+      {/* Obsidian Bottom Sheet */}
+      <View style={styles.bottomSheet}>
+        <View style={styles.dragHandle} />
+
+        <View style={styles.sheetHeader}>
+          <Text style={styles.sheetTitle}>Achievements</Text>
+          <View style={styles.emeraldPill}>
+            <Text style={styles.emeraldPillText}>
+              {unlockedList.length} / {streak.achievements.length} Unlocked
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.groupedList}>
+          {unlockedList.map((ach, idx) => {
+            const color = ringColors[idx % ringColors.length];
+            const Icon = idx === 0 ? Award : idx === 1 ? Flame : Zap;
+            return (
+              <View
+                key={idx}
+                style={[styles.achRow, idx < unlockedList.length - 1 && styles.achDivider]}
+              >
+                <View style={styles.achLeft}>
+                  <CircularProgressRing size={44} strokeWidth={3} progress={100} color={color}>
+                    <View style={[styles.achInner, { backgroundColor: `${color}22` }]}>
+                      <Icon size={16} color={color} />
+                    </View>
+                  </CircularProgressRing>
+                  <View>
+                    <Text style={styles.achName}>{ach.name}</Text>
+                    <Text style={[styles.achPts, { color }]}>+{ach.points} pts</Text>
+                  </View>
+                </View>
+                <CheckCircle2 size={20} color="#22C55E" />
+              </View>
+            );
+          })}
+        </View>
+
+        {lockedList.length > 0 && (
+          <View style={styles.lockedStack}>
+            {lockedList.map((ach, idx) => (
+              <View key={idx} style={styles.lockedCard}>
+                <View style={styles.achLeft}>
+                  <View style={styles.lockedIconBox}>
+                    <Trophy size={16} color="#808080" />
+                  </View>
+                  <View>
+                    <Text style={styles.achName}>{ach.name}</Text>
+                    <Text style={styles.lockedPts}>+{ach.points.toLocaleString()} pts</Text>
+                  </View>
+                </View>
+                <Lock size={17} color="#808080" />
+              </View>
+            ))}
+          </View>
+        )}
       </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { gap: 22, paddingBottom: 24 },
-  heroCard: {
-    backgroundColor: 'rgba(20,20,20,0.9)',
-    borderRadius: 36,
-    padding: 28,
+  root: { flex: 1 },
+  heroWrap: { paddingHorizontal: 16, paddingTop: 10, gap: 12 },
+  heroHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  eyebrowMuted: {
+    color: '#9ca3af',
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  emeraldPill: {
+    backgroundColor: 'rgba(34,197,94,0.15)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.07)',
-    alignItems: 'center',
-    gap: 18,
-  },
-  circleWrap: { position: 'relative' },
-  flameCircle: {
-    width: 104,
-    height: 104,
+    borderColor: 'rgba(34,197,94,0.3)',
     borderRadius: 999,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 6,
-    borderColor: 'rgba(255,255,255,0.12)',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
   },
-  badgeCount: {
-    position: 'absolute',
-    bottom: -4,
-    right: -4,
-    width: 42,
-    height: 42,
+  emeraldPillText: { color: '#22c55e', fontSize: 11, fontWeight: '800' },
+  pointsRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
+  pointsBig: { color: '#fff', fontSize: 34, fontWeight: '900', letterSpacing: -0.8 },
+  pointsSub: { color: '#9ca3af', fontSize: 12, fontWeight: '600', textAlign: 'right', flex: 1 },
+  pillsRow: { flexDirection: 'row', gap: 10 },
+  ghostPill: {
+    flex: 1,
+    height: 38,
     borderRadius: 999,
-    backgroundColor: '#fff',
-    borderWidth: 4,
-    borderColor: '#0d0d0d',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badgeCountText: { color: '#000', fontSize: 13, fontWeight: '900' },
-  titleGroup: { alignItems: 'center', gap: 4 },
-  streakTitle: { color: '#fff', fontSize: 26, fontWeight: '900' },
-  streakSub: { color: '#808080', fontSize: 10, fontWeight: '800', letterSpacing: 1.5 },
-  pointsPill: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.15)',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-    borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
+    justifyContent: 'center',
+    gap: 6,
   },
-  pointsText: { color: '#fff', fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
-  statsRow: {
+  ghostPillText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+  silverPill: {
+    flex: 1,
+    height: 38,
+    borderRadius: 999,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 18,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.06)',
-    width: '100%',
     justifyContent: 'center',
-    gap: 28,
+    gap: 6,
   },
-  statCol: { alignItems: 'center' },
-  statLabel: { color: '#808080', fontSize: 9, fontWeight: '900', letterSpacing: 1.5 },
-  statVal: { color: '#fff', fontSize: 14, fontWeight: '900', marginTop: 2 },
-  divider: { width: 1, height: 28, backgroundColor: 'rgba(255,255,255,0.1)' },
-  achSection: { gap: 12 },
-  achHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 },
-  achTitle: { color: '#808080', fontSize: 10, fontWeight: '900', letterSpacing: 2 },
-  achCard: {
-    backgroundColor: 'rgba(20,20,20,0.9)',
-    borderRadius: 28,
-    padding: 16,
+  silverPillText: { color: '#000', fontSize: 12, fontWeight: '900' },
+  carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
+  carouselHeader: {
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  viewAllText: { color: '#9ca3af', fontSize: 12, fontWeight: '700' },
+  carouselList: { paddingHorizontal: 16, gap: 12 },
+  peekCardPrimary: {
+    width: 292,
+    backgroundColor: '#141414',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.06)',
+    borderColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 24,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  ringPct: { color: '#fff', fontSize: 11, fontWeight: '900' },
+  peekBody: { flex: 1, gap: 4 },
+  peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  peekTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  ratioChip: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  ratioChipText: { color: '#e5e7eb', fontSize: 10, fontWeight: '800' },
+  peekDesc: { color: '#808080', fontSize: 11 },
+  peekCardSecondary: {
+    width: 220,
+    backgroundColor: '#1c1c1c',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 24,
+    padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  achLocked: { opacity: 0.35 },
-  achLeft: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  achIconBox: {
-    width: 48,
-    height: 48,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+  ptsGreen: { color: '#22c55e', fontSize: 11, fontWeight: '700', marginTop: 3 },
+  starIconCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 999,
+    backgroundColor: 'rgba(34,197,94,0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  achIconLocked: { backgroundColor: '#000' },
-  achEmoji: { fontSize: 22 },
-  achName: { color: '#fff', fontSize: 14, fontWeight: '900', textTransform: 'uppercase' },
-  achPts: { color: '#808080', fontSize: 9, fontWeight: '800', letterSpacing: 1.2, marginTop: 2 },
-  pendingRing: {
-    width: 22,
-    height: 22,
-    borderRadius: 999,
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: 'rgba(255,255,255,0.25)',
+  bottomSheet: {
+    flex: 1,
+    backgroundColor: '#0d0d0d',
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.09)',
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 28,
+    gap: 14,
   },
+  dragHandle: {
+    width: 40,
+    height: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignSelf: 'center',
+  },
+  sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sheetTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  groupedList: {
+    backgroundColor: '#141414',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 24,
+    overflow: 'hidden',
+  },
+  achRow: {
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  achDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.07)' },
+  achLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  achInner: {
+    width: 32,
+    height: 32,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  achName: { color: '#fff', fontSize: 14, fontWeight: '800' },
+  achPts: { fontSize: 11, fontWeight: '700', marginTop: 1 },
+  lockedStack: { gap: 10 },
+  lockedCard: {
+    backgroundColor: '#141414',
+    borderRadius: 20,
+    padding: 14,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: 'rgba(255,255,255,0.14)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  lockedIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 14,
+    backgroundColor: '#1c1c1c',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  lockedPts: { color: '#808080', fontSize: 11, marginTop: 1 },
 });

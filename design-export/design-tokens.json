@@ -1,0 +1,48 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "brand": {
+    "name": "Buzzit",
+    "monogram": "BZ",
+    "currency": "INR (₹)",
+    "fontFamily": "Inter"
+  },
+  "color": {
+    "background": {
+      "canvas": { "value": "#0D0D0D", "type": "color" },
+      "surface": { "value": "#141414", "type": "color" },
+      "surfaceElevated": { "value": "#1C1C1C", "type": "color" },
+      "surfaceGlass": { "value": "rgba(20, 20, 20, 0.90)", "type": "color" },
+      "borderSubtle": { "value": "rgba(255, 255, 255, 0.08)", "type": "color" },
+      "borderDashed": { "value": "rgba(255, 255, 255, 0.14)", "type": "color" }
+    },
+    "text": {
+      "primary": { "value": "#FAFAFA", "type": "color" },
+      "muted": { "value": "#808080", "type": "color" },
+      "onLight": { "value": "#000000", "type": "color" },
+      "onLightMuted": { "value": "rgba(0, 0, 0, 0.55)", "type": "color" }
+    },
+    "metallicGradient": {
+      "start": { "value": "#E5E7EB", "type": "color" },
+      "middle": { "value": "#9CA3AF", "type": "color" },
+      "end": { "value": "#6B7280", "type": "color" }
+    },
+    "semantic": {
+      "positive": { "value": "#10B981", "type": "color" },
+      "activeGreen": { "value": "#22C55E", "type": "color" },
+      "warningAmber": { "value": "#F59E0B", "type": "color" },
+      "dangerRed": { "value": "#EF4444", "type": "color" },
+      "violet": { "value": "#8B5CF6", "type": "color" },
+      "blue": { "value": "#3B82F6", "type": "color" },
+      "pink": { "value": "#EC489A", "type": "color" }
+    }
+  },
+  "radius": {
+    "heroCard": { "value": "34px", "type": "dimension" },
+    "card": { "value": "28px", "type": "dimension" },
+    "innerTile": { "value": "18px", "type": "dimension" },
+    "pill": { "value": "999px", "type": "dimension" }
+  },
+  "viewport": {
+    "mobileFrame": { "width": 390, "height": 844 }
+  }
+}

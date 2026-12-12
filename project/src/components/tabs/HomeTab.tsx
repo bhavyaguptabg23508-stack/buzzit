@@ -1,22 +1,18 @@
-
 "use client";
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState } from 'react';
 import { useBuzzit } from '@/lib/store';
-import { Card, CardContent } from '../ui/card';
-import { Button } from '../ui/button';
 import { Switch } from '../ui/switch';
 import { Input } from '../ui/input';
-import { 
-  TrendingUp, 
-  Plus, 
-  RefreshCcw, 
+import { Button } from '../ui/button';
+import {
+  TrendingUp,
+  Plus,
   Zap,
-  BarChart3,
-  Edit2,
-  ShieldCheck
+  ShieldCheck,
+  Receipt,
+  RefreshCcw,
 } from 'lucide-react';
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { cn } from '@/lib/utils';
 import {
   Dialog,
@@ -25,329 +21,304 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogFooter,
-} from "@/components/ui/dialog";
+} from '@/components/ui/dialog';
+import { WaveSparkline, CircularProgressRing } from '../charts/StitchCharts';
+import { useToast } from '@/hooks/use-toast';
 
-const MERCHANT_ICONS: Record<string, any> = {
-  Uber: "🚕",
-  Zomato: "🍔",
-  Netflix: "📺",
-  Amazon: "🛍️",
-  Starbucks: "☕",
+const MERCHANT_ICONS: Record<string, string> = {
+  Uber: '🚕',
+  Zomato: '🍔',
+  Netflix: '📺',
+  Amazon: '🛍️',
+  Starbucks: '☕',
+  Swiggy: '🍱',
 };
 
-type Timeframe = '1D' | '1W' | '1M' | '6M' | '1Y' | '5Y';
-const TIMEFRAMES: Timeframe[] = ['1D', '1W', '1M', '6M', '1Y', '5Y'];
-
-const generateMockData = (timeframe: Timeframe, baseValue: number) => {
-  const points = timeframe === '1D' ? 24 : timeframe === '1W' ? 7 : 30;
-  const labels = timeframe === '1D' 
-    ? Array.from({length: points}, (_, i) => `${i}:00`) 
-    : timeframe === '1W' 
-    ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-    : Array.from({length: points}, (_, i) => `Day ${i+1}`);
-
-  return labels.map((label, i) => {
-    // Unique patterns for different timeframes
-    let trend = 1;
-    if (timeframe === '1D') trend = 1 + (Math.random() * 0.01 - 0.005);
-    else if (timeframe === '1W') trend = 1 + (i * 0.005) + (Math.random() * 0.02);
-    else trend = 1 + (i * 0.01) + (Math.random() * 0.05);
-
-    const invested = baseValue * (1 + (i * 0.001));
-    const value = invested * trend;
-    return { label, invested: Math.round(invested), value: Math.round(value) };
-  });
-};
-
-const CustomTooltip = ({ active, payload }: any) => {
-  if (active && payload && payload.length) {
-    const isProfitable = payload[1].value >= payload[0].value;
-    return (
-      <div className="glass-card p-3 rounded-2xl border-white/10 shadow-2xl space-y-1 bg-black/90 backdrop-blur-xl border border-white/5 min-w-[140px]">
-        <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mb-2 border-b border-white/5 pb-1">
-          {payload[0].payload.label} Stats
-        </p>
-        <div className="flex justify-between items-center gap-4">
-          <span className="text-[8px] font-black uppercase text-white/40">Invested:</span>
-          <span className="text-[10px] font-black text-white/80">₹{payload[0].value.toLocaleString()}</span>
-        </div>
-        <div className="flex justify-between items-center gap-4">
-          <span className="text-[8px] font-black uppercase text-white/40">Portfolio:</span>
-          <span className={cn(
-            "text-[10px] font-black",
-            isProfitable ? "text-green-400" : "text-red-400"
-          )}>
-            ₹{payload[1].value.toLocaleString()}
-          </span>
-        </div>
-      </div>
-    );
-  }
-  return null;
-};
-
-export const HomeTab = () => {
-  const { 
-    portfolio, 
-    roundUps, 
-    addRoundUp, 
-    dailyDepositActive, 
-    setDailyDepositActive, 
+export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
+  const {
+    portfolio,
+    setPortfolio,
+    roundUps,
+    addRoundUp,
+    dailyDepositActive,
+    setDailyDepositActive,
     dailyDepositAmount,
     setDailyDepositAmount,
-    pendingInvestment, 
+    pendingInvestment,
     setActiveTab,
-    t 
+    t,
   } = useBuzzit();
+  const { toast } = useToast();
 
-  const [showChart, setShowChart] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [boost2x, setBoost2x] = useState(false);
+  const [isSpendDialogOpen, setIsSpendDialogOpen] = useState(false);
+  const [merchantName, setMerchantName] = useState('Zomato');
+  const [spendValue, setSpendValue] = useState('242');
+
   const [isDepositDialogOpen, setIsDepositDialogOpen] = useState(false);
   const [tempAmount, setTempAmount] = useState(dailyDepositAmount.toString());
-  const [selectedTimeframe, setSelectedTimeframe] = useState<Timeframe>('1W');
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const returnsAmount = portfolio.currentValue - portfolio.totalInvested;
+  const collectedToday = roundUps.reduce((acc, r) => acc + r.invested, 0);
 
-  // Performance data is generated only after mount to avoid hydration mismatch
-  const performanceData = useMemo(() => {
-    if (!mounted) return [];
-    return generateMockData(selectedTimeframe, portfolio.totalInvested);
-  }, [selectedTimeframe, portfolio.totalInvested, mounted]);
+  const handleAdd100 = () => {
+    setPortfolio((prev) => {
+      const nextInvested = prev.totalInvested + 100;
+      const nextValue = prev.currentValue + 100;
+      return {
+        ...prev,
+        totalInvested: nextInvested,
+        currentValue: nextValue,
+      };
+    });
+    toast({
+      title: '₹100 Added to Portfolio',
+      description: 'Invested directly into your Buzzit Wealth Wallet.',
+      className: 'grey-gradient-bg font-bold border-none text-black',
+    });
+  };
 
-  const handleSimulateSpend = () => {
-    const merchants = ["Amazon", "Starbucks", "Zomato", "Uber"];
-    const merchant = merchants[Math.floor(Math.random() * merchants.length)];
-    const spend = Math.floor(Math.random() * 500) + 50;
-    addRoundUp(spend, merchant, merchant);
+  const handleLogRealSpend = () => {
+    const amount = Number(spendValue);
+    if (!merchantName.trim() || Number.isNaN(amount) || amount <= 0) return;
+    addRoundUp(amount, merchantName.trim(), MERCHANT_ICONS[merchantName.trim()] || '💳');
+    setIsSpendDialogOpen(false);
+    toast({
+      title: 'Spend Recorded',
+      description: `Spare change rounded up from ₹${amount} at ${merchantName.trim()}.`,
+      className: 'grey-gradient-bg font-bold border-none text-black',
+    });
   };
 
   const handleUpdateDeposit = () => {
-    const val = parseInt(tempAmount);
-    if (!isNaN(val) && val > 0) {
+    const val = parseInt(tempAmount, 10);
+    if (!Number.isNaN(val) && val > 0) {
       setDailyDepositAmount(val);
       setIsDepositDialogOpen(false);
     }
   };
 
-  const isProfitable = portfolio.currentValue >= portfolio.totalInvested;
-  const chartLineColor = isProfitable ? "#10b981" : "#ef4444"; 
-
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-10">
-      {/* Portfolio Card */}
-      <Card className="grey-gradient-bg border-none text-black overflow-hidden relative rounded-[2.5rem] shadow-2xl">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-black/5 rounded-full -mr-16 -mt-16 blur-3xl" />
-        <CardContent className="p-8 relative">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-black/50 text-[10px] font-black uppercase tracking-[0.2em]">{t('total_portfolio')}</p>
-              <h2 className="text-4xl font-black tracking-tight mt-1">₹{portfolio.currentValue.toLocaleString()}</h2>
-            </div>
-            <div className="flex flex-col items-end gap-2">
-              <div className="bg-black/10 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-[10px] font-black">
-                <TrendingUp className="w-3 h-3" />
-                +{portfolio.returnsPercent}%
-              </div>
-              <button 
-                onClick={() => setShowChart(!showChart)}
-                className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-black/40 hover:text-black/70 transition-colors"
-              >
-                <BarChart3 className="w-3 h-3" />
-                {showChart ? 'Close Chart' : 'Show Chart'}
-              </button>
-            </div>
+    <div className="space-y-4">
+      {/* Stitch Hero Summary */}
+      <section className="px-4 pt-2 space-y-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">
+              {t('total_portfolio')}
+            </p>
+            <h2 className="text-4xl font-black tracking-tight text-white mt-1">
+              {hideBalance ? '₹••••••' : `₹${portfolio.currentValue.toLocaleString()}`}
+            </h2>
+            <p className="text-xs font-bold text-zinc-400 mt-1">
+              {t('invested')} {hideBalance ? '₹••••' : `₹${portfolio.totalInvested.toLocaleString()}`} •{' '}
+              <span className="text-emerald-400">
+                +{hideBalance ? '•••' : `₹${returnsAmount.toLocaleString()}`}
+              </span>
+            </p>
           </div>
-
-          {showChart && (
-            <div className="mt-6 pt-6 border-t border-black/5 animate-in slide-in-from-top-2 duration-300 space-y-4">
-              <div className="flex justify-between gap-1 overflow-x-auto pb-2 scrollbar-hide">
-                {TIMEFRAMES.map((tf) => (
-                  <button
-                    key={tf}
-                    onClick={() => setSelectedTimeframe(tf)}
-                    className={cn(
-                      "px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-tighter transition-all",
-                      selectedTimeframe === tf 
-                        ? "bg-black text-white" 
-                        : "bg-black/5 text-black/40 hover:bg-black/10"
-                    )}
-                  >
-                    {tf}
-                  </button>
-                ))}
-              </div>
-              
-              <div className="h-44 w-full">
-                {mounted ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={performanceData} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
-                      <XAxis 
-                        dataKey="label" 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fill: '#000', opacity: 0.3, fontSize: 8, fontWeight: 800 }} 
-                      />
-                      <YAxis hide domain={['dataMin - 500', 'dataMax + 500']} />
-                      <Tooltip 
-                        content={<CustomTooltip />} 
-                        cursor={{ stroke: 'rgba(0,0,0,0.1)', strokeWidth: 1.5, strokeDasharray: '4 4' }}
-                        trigger="click"
-                      />
-                      <Line 
-                        type="monotone" 
-                        dataKey="invested" 
-                        stroke="#000" 
-                        strokeWidth={1} 
-                        strokeDasharray="4 4"
-                        strokeOpacity={0.25}
-                        dot={false}
-                        activeDot={false}
-                      />
-                      <Line 
-                        type="monotone" 
-                        dataKey="value" 
-                        stroke={chartLineColor} 
-                        strokeWidth={2.5} 
-                        dot={false}
-                        activeDot={{ r: 4, fill: '#000', stroke: '#fff', strokeWidth: 1.5 }}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="h-full w-full bg-black/5 animate-pulse rounded-2xl" />
-                )}
-              </div>
-            </div>
-          )}
-
-          <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-black/10">
-            <div>
-              <p className="text-black/50 text-[9px] uppercase font-black tracking-widest">{t('invested')}</p>
-              <p className="text-lg font-black">₹{portfolio.totalInvested.toLocaleString()}</p>
-            </div>
-            <div>
-              <p className="text-black/50 text-[9px] uppercase font-black tracking-widest">{t('returns')}</p>
-              <p className="text-lg font-black">+₹{(portfolio.currentValue - portfolio.totalInvested).toLocaleString()}</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Primary Portfolio Section */}
-      <div className="glass-card p-6 rounded-[2.5rem] space-y-4 border border-white/5 relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-          <ShieldCheck className="w-20 h-20 text-white" />
-        </div>
-        <div className="flex justify-between items-start">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
-              <ShieldCheck className="w-5 h-5 text-white/60" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black uppercase tracking-widest">{t('portfolio_holdings')}</h4>
-              <p className="text-[10px] text-muted-foreground font-bold">Standard Investment Account</p>
-            </div>
-          </div>
-          <div className="text-right">
-            <p className="text-sm font-black text-white">₹{portfolio.currentValue.toLocaleString()}</p>
+          <div className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center gap-1 text-[11px] font-black text-emerald-400 shrink-0">
+            <TrendingUp className="w-3.5 h-3.5" />
+            +{portfolio.returnsPercent}% XIRR
           </div>
         </div>
 
-        {/* Pending Investment Progress */}
-        <div className="space-y-3 pt-2">
-          <div className="flex justify-between items-center">
-            <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-              <Zap className="w-3 h-3 text-white/40" /> {t('pending_investment')}
-            </h4>
-            <span className="text-[10px] font-black text-white">₹{pendingInvestment}/₹100</span>
-          </div>
-          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-            <div 
-              className="h-full bg-white transition-all duration-1000 ease-out" 
-              style={{ width: `${Math.min(pendingInvestment, 100)}%` }} 
-            />
-          </div>
-        </div>
-      </div>
+        {/* Inline Action Pills */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAdd100}
+            className="flex-1 h-10 px-4 rounded-full grey-gradient-bg text-black text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg hover:opacity-90 transition-opacity"
+          >
+            <Plus className="w-3.5 h-3.5" /> Add ₹100
+          </button>
 
-
-      {/* Recent Activity */}
-      <div className="space-y-4">
-        <div className="flex justify-between items-center px-1">
-          <h3 className="font-black text-[10px] text-muted-foreground uppercase tracking-[0.3em]">{t('recent_activity')}</h3>
-          <span className="text-white font-black text-[10px] uppercase tracking-tighter">₹{roundUps.reduce((acc, r) => acc + r.invested, 0)} COLLECTED TODAY</span>
-        </div>
-        <div className="space-y-3">
-          {roundUps.slice(0, 3).map((r) => (
-            <div key={r.id} className="glass-card p-4 rounded-[2rem] flex items-center justify-between hover:bg-white/5 transition-all group border border-white/5">
-              <div className="flex gap-4 items-center">
-                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-white border border-white/5 group-hover:scale-105 transition-transform text-2xl">
-                  {MERCHANT_ICONS[r.merchant] || "💎"}
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white">{r.merchant}</p>
-                  <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-tight">₹{r.spend} SPENT</p>
-                </div>
-              </div>
-              <div className="text-white font-black text-xs">
-                + ₹{r.invested}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <Button className="rounded-full grey-gradient-bg text-black hover:opacity-90 h-14 text-xs font-black uppercase tracking-widest border-none shadow-xl">
-          <Plus className="w-4 h-4" /> {t('add_money')}
-        </Button>
-        <Button variant="outline" className="rounded-full h-14 text-xs font-black uppercase tracking-widest border-white/10 hover:bg-white/5 text-white" onClick={handleSimulateSpend}>
-          <RefreshCcw className="w-4 h-4" /> {t('simulate_spend')}
-        </Button>
-      </div>
-
-      {/* Daily Auto-Deposit */}
-      <div className="glass-card p-6 rounded-[2.5rem] flex items-center justify-between border-dashed border-white/10 bg-white/[0.01]">
-        <div className="flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-             <RefreshCcw className="w-4 h-4 text-white/40" />
-          </div>
-          <Dialog open={isDepositDialogOpen} onOpenChange={setIsDepositDialogOpen}>
+          <Dialog open={isSpendDialogOpen} onOpenChange={setIsSpendDialogOpen}>
             <DialogTrigger asChild>
-              <div className="cursor-pointer group">
-                <p className="text-sm font-bold text-white flex items-center gap-2">
-                  {t('daily_deposit')} <Edit2 className="w-3 h-3 opacity-0 group-hover:opacity-40 transition-opacity" />
-                </p>
-                <p className="text-[10px] text-muted-foreground uppercase font-black tracking-tighter">₹{dailyDepositAmount}/DAY • AUTOMATED</p>
-              </div>
+              <button
+                type="button"
+                className="flex-1 h-10 px-4 rounded-full bg-white/[0.08] border border-white/10 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-white/[0.12] transition-colors"
+              >
+                <Receipt className="w-3.5 h-3.5 text-zinc-300" /> Log Spend
+              </button>
             </DialogTrigger>
-            <DialogContent className="glass-card border-white/10 text-white rounded-[2.5rem]">
+            <DialogContent className="glass-card border-white/10 text-white rounded-[2rem] max-w-[350px]">
               <DialogHeader>
-                <DialogTitle className="text-xl font-black uppercase tracking-tighter">Set Daily Deposit</DialogTitle>
+                <DialogTitle className="text-base font-black uppercase tracking-wider">Record Real Spend</DialogTitle>
               </DialogHeader>
-              <div className="py-6 space-y-4">
-                <div className="space-y-2">
-                  <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Daily Amount (₹)</p>
-                  <Input 
-                    type="number" 
-                    value={tempAmount} 
-                    onChange={e => setTempAmount(e.target.value)}
-                    className="bg-white/5 border-white/10 h-14 text-xl font-black rounded-2xl"
+              <div className="space-y-4 py-2">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Merchant</label>
+                  <Input
+                    value={merchantName}
+                    onChange={(e) => setMerchantName(e.target.value)}
+                    placeholder="e.g. Zomato, Uber"
+                    className="bg-white/5 border-white/10 rounded-xl h-11 text-white"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Spend Amount (₹)</label>
+                  <Input
+                    type="number"
+                    value={spendValue}
+                    onChange={(e) => setSpendValue(e.target.value)}
+                    placeholder="242"
+                    className="bg-white/5 border-white/10 rounded-xl h-11 text-white"
                   />
                 </div>
               </div>
               <DialogFooter>
-                <Button className="w-full h-14 rounded-full grey-gradient-bg text-black font-black uppercase tracking-widest" onClick={handleUpdateDeposit}>
+                <Button
+                  className="w-full h-11 rounded-full grey-gradient-bg text-black font-black uppercase tracking-wider"
+                  onClick={handleLogRealSpend}
+                >
+                  Save &amp; Round Up
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+
+          <button
+            type="button"
+            onClick={() => setBoost2x((prev) => !prev)}
+            className={cn(
+              'h-10 px-3.5 rounded-full border text-xs font-black flex items-center gap-1 transition-colors',
+              boost2x
+                ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                : 'bg-white/[0.06] border-white/10 text-zinc-300 hover:bg-white/10'
+            )}
+            aria-pressed={boost2x}
+          >
+            <Zap className="w-3.5 h-3.5" /> 2x
+          </button>
+        </div>
+
+        {/* SVG Wave Sparkline */}
+        <WaveSparkline variant="home" badgeText={`+₹${collectedToday} today`} />
+      </section>
+
+      {/* Horizontal Peek Carousel */}
+      <section
+        aria-roledescription="carousel"
+        aria-label="Wallet highlights"
+        className="px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide pb-1"
+      >
+        <div
+          role="group"
+          aria-roledescription="slide"
+          aria-label="1 of 2"
+          className="flex-[0_0_82%] snap-center bg-[#18181B] border border-white/10 rounded-3xl p-4 flex items-center justify-between gap-3"
+        >
+          <div className="space-y-1">
+            <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Auto-Buy Milestone</p>
+            <p className="text-lg font-black text-white">₹{pendingInvestment} / ₹100</p>
+            <p className="text-[11px] text-zinc-400">
+              {pendingInvestment >= 100 ? 'Ready to sweep!' : `₹${100 - pendingInvestment} more to auto-invest`}
+            </p>
+          </div>
+          <CircularProgressRing size={54} strokeWidth={5} progress={pendingInvestment} color="#10B981">
+            <span className="text-[11px] font-black text-white">{Math.min(pendingInvestment, 100)}%</span>
+          </CircularProgressRing>
+        </div>
+
+        <div
+          role="group"
+          aria-roledescription="slide"
+          aria-label="2 of 2"
+          className="flex-[0_0_82%] snap-center bg-[#18181B] border border-white/10 rounded-3xl p-4 flex items-center justify-between gap-3"
+        >
+          <Dialog open={isDepositDialogOpen} onOpenChange={setIsDepositDialogOpen}>
+            <DialogTrigger asChild>
+              <button type="button" className="text-left space-y-1 focus:outline-none">
+                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
+                  <RefreshCcw className="w-3 h-3" /> {t('daily_deposit')}
+                </p>
+                <p className="text-lg font-black text-white">₹{dailyDepositAmount}/day</p>
+                <p className="text-[11px] text-emerald-400 font-semibold">Tap to adjust amount</p>
+              </button>
+            </DialogTrigger>
+            <DialogContent className="glass-card border-white/10 text-white rounded-[2rem] max-w-[350px]">
+              <DialogHeader>
+                <DialogTitle className="text-base font-black uppercase tracking-wider">Set Daily Deposit</DialogTitle>
+              </DialogHeader>
+              <div className="py-3 space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Daily Amount (₹)</label>
+                <Input
+                  type="number"
+                  value={tempAmount}
+                  onChange={(e) => setTempAmount(e.target.value)}
+                  className="bg-white/5 border-white/10 h-12 text-lg font-black rounded-xl text-white"
+                />
+              </div>
+              <DialogFooter>
+                <Button
+                  className="w-full h-11 rounded-full grey-gradient-bg text-black font-black uppercase tracking-wider"
+                  onClick={handleUpdateDeposit}
+                >
                   Save Amount
                 </Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          <Switch
+            checked={dailyDepositActive}
+            onCheckedChange={setDailyDepositActive}
+            className="data-[state=checked]:bg-emerald-500"
+          />
         </div>
-        <Switch checked={dailyDepositActive} onCheckedChange={setDailyDepositActive} className="data-[state=checked]:bg-gray-400" />
-      </div>
+      </section>
+
+      {/* Rounded-Top Obsidian Bottom Sheet */}
+      <section className="bg-[#0D0D0D] border-t border-white/10 rounded-t-[2rem] px-4 pt-3 pb-6 space-y-4">
+        <div className="w-10 h-1 rounded-full bg-white/15 mx-auto" />
+
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-zinc-400">
+              Today&apos;s Spare Change
+            </h3>
+            <p className="text-[11px] text-zinc-500 font-semibold mt-0.5">
+              ₹{collectedToday} invested across {roundUps.length} spends
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab('wealthlab')}
+            className="text-[10px] font-black uppercase tracking-wider text-zinc-300 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10"
+          >
+            Goals
+          </button>
+        </div>
+
+        <div className="bg-[#141414] border border-white/[0.08] rounded-3xl divide-y divide-white/[0.06]">
+          {roundUps.slice(0, 5).map((r) => (
+            <div key={r.id} className="p-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <CircularProgressRing size={42} strokeWidth={3} progress={72} color="#9CA3AF">
+                  <span className="text-base">{MERCHANT_ICONS[r.merchant] || '💎'}</span>
+                </CircularProgressRing>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-white truncate">{r.merchant}</p>
+                  <p className="text-[11px] text-zinc-500">₹{r.spend} spent • Auto round-up</p>
+                </div>
+              </div>
+              <span className="text-xs font-black text-emerald-400 shrink-0">+₹{r.invested}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-3.5 rounded-2xl bg-[#141414] border border-white/[0.08] flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-4 h-4 text-zinc-300" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-white">{t('portfolio_holdings')}</p>
+            <p className="text-[11px] text-zinc-500 truncate">
+              Every ₹100 pending balance auto-sweeps into Nifty 50 &amp; Gold.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

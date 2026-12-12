@@ -12,12 +12,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import {
   Bell,
+  Eye,
+  EyeOff,
   Flame,
+  FlaskConical,
   Home,
   Languages,
-  TrendingUp,
-  UserCircle,
-  Wallet,
+  PieChart,
+  User,
   X,
 } from 'lucide-react-native';
 import { BuzzitProvider, TabId, useBuzzit } from './src/lib/store';
@@ -30,22 +32,23 @@ import { ProfileTab } from './src/components/tabs/ProfileTab';
 import { AiAssistantModal } from './src/components/AiAssistantModal';
 
 const BuzzitShell = () => {
-  const { activeTab, setActiveTab, setLanguage, t, toast, showToast } = useBuzzit();
+  const { activeTab, setActiveTab, setLanguage, streak, t, toast, showToast } = useBuzzit();
   const [langModalOpen, setLangModalOpen] = useState(false);
   const [notifModalOpen, setNotifModalOpen] = useState(false);
+  const [hideBalance, setHideBalance] = useState(false);
 
-  const tabs: { id: TabId; label: string; Icon: React.ComponentType<{ size?: number; color?: string }> }[] = [
-    { id: 'home', label: t('home'), Icon: Home },
-    { id: 'wealthlab', label: t('wealthlab'), Icon: TrendingUp },
-    { id: 'streaks', label: t('streaks'), Icon: Flame },
-    { id: 'budget', label: t('budget'), Icon: Wallet },
-    { id: 'profile', label: t('profile'), Icon: UserCircle },
-  ];
+  const tabTitles: Record<TabId, string> = {
+    home: t('home'),
+    wealthlab: t('wealthlab'),
+    streaks: t('streaks'),
+    budget: t('budget'),
+    profile: t('profile'),
+  };
 
   const renderTab = () => {
     switch (activeTab) {
       case 'home':
-        return <HomeTab />;
+        return <HomeTab hideBalance={hideBalance} />;
       case 'wealthlab':
         return <WealthLabTab />;
       case 'streaks':
@@ -55,7 +58,7 @@ const BuzzitShell = () => {
       case 'profile':
         return <ProfileTab />;
       default:
-        return <HomeTab />;
+        return <HomeTab hideBalance={hideBalance} />;
     }
   };
 
@@ -63,35 +66,60 @@ const BuzzitShell = () => {
     <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <StatusBar style="light" />
 
-      {/* Header */}
-      <View style={styles.header}>
-        <Pressable style={styles.brandRow} onPress={() => setActiveTab('home')}>
-          <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.logoBadge}>
-            <Text style={styles.logoText}>BZ</Text>
-          </LinearGradient>
-          <Text style={styles.brandName}>BUZZIT</Text>
-        </Pressable>
-
-        <View style={styles.headerActions}>
-          <Pressable style={styles.headerIconBtn} onPress={() => setLangModalOpen(true)}>
-            <Languages size={20} color="#a1a1a1" />
-          </Pressable>
-          <Pressable style={styles.headerIconBtn} onPress={() => setNotifModalOpen(true)}>
-            <Bell size={20} color="#a1a1a1" />
-            <View style={styles.notifBadge}>
-              <Text style={styles.notifBadgeText}>2</Text>
-            </View>
-          </Pressable>
-        </View>
-      </View>
-
-      {/* Main Content */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {renderTab()}
+        <LinearGradient
+          colors={['#232326', '#161618', '#0d0d0d']}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={styles.heroBackdrop}
+        >
+          {/* Floating Pill Header */}
+          <View style={styles.pillHeader}>
+            <Pressable style={styles.brandPill} onPress={() => setActiveTab('home')}>
+              <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.logoCircle}>
+                <Text style={styles.logoText}>BZ</Text>
+              </LinearGradient>
+              <Text style={styles.screenPillTitle}>{tabTitles[activeTab]}</Text>
+            </Pressable>
+
+            <View style={styles.headerRightRow}>
+              <Pressable style={styles.streakPill} onPress={() => setActiveTab('streaks')}>
+                <Text style={styles.streakPillText}>{streak.currentStreak}d Streak</Text>
+              </Pressable>
+
+              {activeTab === 'home' ? (
+                <Pressable
+                  style={styles.circleIconBtn}
+                  onPress={() => setHideBalance((prev) => !prev)}
+                  accessibilityLabel={hideBalance ? 'Show balance' : 'Hide balance'}
+                >
+                  {hideBalance ? (
+                    <EyeOff size={16} color="#fff" />
+                  ) : (
+                    <Eye size={16} color="#fff" />
+                  )}
+                </Pressable>
+              ) : (
+                <Pressable style={styles.circleIconBtn} onPress={() => setLangModalOpen(true)}>
+                  <Languages size={16} color="#fff" />
+                </Pressable>
+              )}
+
+              <Pressable style={styles.circleIconBtn} onPress={() => setNotifModalOpen(true)}>
+                <Bell size={16} color="#fff" />
+                <View style={styles.notifBadge}>
+                  <Text style={styles.notifBadgeText}>2</Text>
+                </View>
+              </Pressable>
+            </View>
+          </View>
+
+          {renderTab()}
+        </LinearGradient>
       </ScrollView>
 
       {/* Toast Banner */}
@@ -105,27 +133,55 @@ const BuzzitShell = () => {
       {/* Floating AI Assistant */}
       <AiAssistantModal />
 
-      {/* Bottom Tab Navigation */}
+      {/* Bottom Navigation with Centered Elevated Streaks Button */}
       <View style={styles.bottomNav}>
-        {tabs.map(({ id, label, Icon }) => {
-          const isActive = activeTab === id;
-          return (
-            <Pressable key={id} style={styles.navItem} onPress={() => setActiveTab(id)}>
-              {isActive ? (
-                <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.navIconActive}>
-                  <Icon size={19} color="#000" />
-                </LinearGradient>
-              ) : (
-                <View style={styles.navIconInactive}>
-                  <Icon size={19} color="#808080" />
-                </View>
-              )}
-              <Text style={[styles.navLabel, isActive && styles.navLabelActive]} numberOfLines={1}>
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
+        <Pressable style={styles.navItem} onPress={() => setActiveTab('home')}>
+          <Home size={20} color={activeTab === 'home' ? '#ffffff' : '#808080'} />
+          <Text style={[styles.navLabel, activeTab === 'home' && styles.navLabelActive]}>
+            {t('home')}
+          </Text>
+        </Pressable>
+
+        <Pressable style={styles.navItem} onPress={() => setActiveTab('wealthlab')}>
+          <FlaskConical size={20} color={activeTab === 'wealthlab' ? '#ffffff' : '#808080'} />
+          <Text style={[styles.navLabel, activeTab === 'wealthlab' && styles.navLabelActive]}>
+            {t('wealthlab')}
+          </Text>
+        </Pressable>
+
+        {/* Centered Elevated Streaks Logo Button (replaces scanner) */}
+        <View style={styles.centerSlot}>
+          <Pressable
+            style={styles.centerFabWrap}
+            onPress={() => setActiveTab('streaks')}
+            accessibilityLabel="Streaks"
+          >
+            <LinearGradient
+              colors={
+                activeTab === 'streaks'
+                  ? ['#ffffff', '#e5e7eb']
+                  : ['#e5e7eb', '#9ca3af', '#6b7280']
+              }
+              style={styles.centerFab}
+            >
+              <Flame size={24} color="#000000" />
+            </LinearGradient>
+          </Pressable>
+        </View>
+
+        <Pressable style={styles.navItem} onPress={() => setActiveTab('budget')}>
+          <PieChart size={20} color={activeTab === 'budget' ? '#ffffff' : '#808080'} />
+          <Text style={[styles.navLabel, activeTab === 'budget' && styles.navLabelActive]}>
+            {t('budget')}
+          </Text>
+        </Pressable>
+
+        <Pressable style={styles.navItem} onPress={() => setActiveTab('profile')}>
+          <User size={20} color={activeTab === 'profile' ? '#ffffff' : '#808080'} />
+          <Text style={[styles.navLabel, activeTab === 'profile' && styles.navLabelActive]}>
+            {t('profile')}
+          </Text>
+        </Pressable>
       </View>
 
       {/* Language Picker Modal */}
@@ -165,6 +221,15 @@ const BuzzitShell = () => {
                 <X size={18} color="#808080" />
               </Pressable>
             </View>
+            <Pressable
+              style={styles.langRow}
+              onPress={() => {
+                setNotifModalOpen(false);
+                setLangModalOpen(true);
+              }}
+            >
+              <Text style={styles.langLabel}>🌐 Change App Language</Text>
+            </Pressable>
             <Text style={styles.noNotifs}>NO NEW NOTIFICATIONS</Text>
           </View>
         </View>
@@ -185,45 +250,77 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#0d0d0d' },
-  header: {
-    paddingHorizontal: 22,
-    paddingTop: 10,
-    paddingBottom: 14,
+  scroll: { flex: 1, backgroundColor: '#0d0d0d' },
+  scrollContent: { flexGrow: 1 },
+  heroBackdrop: { flex: 1 },
+  pillHeader: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  logoBadge: {
-    width: 40,
-    height: 40,
-    borderRadius: 14,
+  brandPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)',
+    paddingLeft: 6,
+    paddingRight: 14,
+    paddingVertical: 5,
+  },
+  logoCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logoText: { color: '#000', fontSize: 16, fontWeight: '900' },
-  brandName: { color: '#fff', fontSize: 22, fontWeight: '900', letterSpacing: -0.5 },
-  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  headerIconBtn: { position: 'relative', padding: 4 },
+  logoText: { color: '#000', fontSize: 11, fontWeight: '900' },
+  screenPillTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  headerRightRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  streakPill: {
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  streakPillText: { color: '#fff', fontSize: 11, fontWeight: '800' },
+  circleIconBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
   notifBadge: {
     position: 'absolute',
-    top: -2,
+    top: -3,
     right: -3,
-    minWidth: 15,
-    height: 15,
+    minWidth: 16,
+    height: 16,
     borderRadius: 999,
-    backgroundColor: '#d1d5db',
+    backgroundColor: '#e5e7eb',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 3,
   },
-  notifBadgeText: { color: '#000', fontSize: 8, fontWeight: '900' },
-  scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 24 },
+  notifBadgeText: { color: '#000', fontSize: 9, fontWeight: '900' },
   toastBanner: {
     position: 'absolute',
-    top: 72,
-    left: 20,
-    right: 20,
+    top: 66,
+    left: 16,
+    right: 16,
     backgroundColor: '#f3f4f6',
     borderRadius: 18,
     paddingHorizontal: 16,
@@ -234,20 +331,30 @@ const styles = StyleSheet.create({
   toastDesc: { color: 'rgba(0,0,0,0.75)', fontSize: 11, fontWeight: '600', marginTop: 2 },
   bottomNav: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingTop: 10,
-    paddingBottom: 12,
-    backgroundColor: 'rgba(13,13,13,0.96)',
+    justifyContent: 'space-around',
+    paddingHorizontal: 8,
+    paddingTop: 8,
+    paddingBottom: 10,
+    backgroundColor: 'rgba(20,20,20,0.96)',
     borderTopWidth: 1,
     borderTopColor: 'rgba(255,255,255,0.08)',
   },
-  navItem: { alignItems: 'center', gap: 5, flex: 1 },
-  navIconActive: { padding: 10, borderRadius: 16 },
-  navIconInactive: { padding: 10, borderRadius: 16 },
-  navLabel: { color: '#808080', fontSize: 8, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  navLabelActive: { color: '#fff' },
+  navItem: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 4 },
+  navLabel: { color: '#808080', fontSize: 10, fontWeight: '700' },
+  navLabelActive: { color: '#ffffff', fontWeight: '900' },
+  centerSlot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  centerFabWrap: { marginTop: -26 },
+  centerFab: {
+    width: 52,
+    height: 52,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 4,
+    borderColor: '#0d0d0d',
+    elevation: 8,
+  },
   modalBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.75)',
@@ -271,5 +378,5 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.04)',
   },
   langLabel: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  noNotifs: { color: '#808080', fontSize: 11, fontWeight: '800', textAlign: 'center', paddingVertical: 16 },
+  noNotifs: { color: '#808080', fontSize: 11, fontWeight: '800', textAlign: 'center', paddingVertical: 12 },
 });

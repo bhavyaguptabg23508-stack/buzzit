@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buzzit UI/UX Screen Board (390×844)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --card: #141414;
+      --border: rgba(255, 255, 255, 0.08);
+      --muted: #808080;
+      --metallic: linear-gradient(135deg, #e5e7eb, #9ca3af, #6b7280);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050505;
+      color: #fafafa;
+      padding: 32px;
+    }
+    .board-header {
+      max-width: 1400px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .board-header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; }
+    .board-header p { color: #9ca3af; font-size: 13px; margin-top: 4px; }
+    .grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      gap: 32px;
+      justify-items: center;
+    }
+    .frame-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .frame-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: var(--bg);
+      border-radius: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .app-header {
+      padding: 28px 22px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .bz-badge {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: var(--metallic); color: #000;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px;
+    }
+    .brand-name { font-size: 21px; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; }
+    .header-icons { display: flex; gap: 14px; color: #a1a1a1; font-size: 16px; position: relative; }
+    .notif-dot {
+      position: absolute; top: -6px; right: -6px;
+      background: #d1d5db; color: #000; font-size: 8px; font-weight: 900;
+      width: 15px; height: 15px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: none;
+    }
+    .content::-webkit-scrollbar { display: none; }
+    .hero-card {
+      background: var(--metallic);
+      color: #000;
+      border-radius: 32px;
+      padding: 22px;
+    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; }
+    .row-start { display: flex; justify-content: space-between; align-items: flex-start; }
+    .eyebrow-dark { font-size: 10px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.55; }
+    .hero-val { font-size: 32px; font-weight: 900; margin-top: 4px; }
+    .pill-dark {
+      background: rgba(0, 0, 0, 0.12); padding: 5px 10px; border-radius: 999px;
+      font-size: 10px; font-weight: 900;
+    }
+    .hero-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .hero-sub-val { font-size: 16px; font-weight: 900; margin-top: 2px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .dashed-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 18px;
+    }
+    .eyebrow { font-size: 10px; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+    .title-sm { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; }
+    .green { color: #22c55e; }
+    .amber { color: #f59e0b; }
+    .track { height: 6px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: #fff; border-radius: 999px; }
+    .activity-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .emoji-box {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-silver {
+      background: var(--metallic); color: #000; border: none;
+      height: 48px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 1px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-outline {
+      background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.14);
+      height: 48px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 1px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fab {
+      position: absolute; bottom: 88px; right: 16px;
+      width: 52px; height: 52px; border-radius: 999px;
+      background: #fff; color: #000;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .bottom-nav {
+      height: 76px;
+      border-top: 1px solid var(--border);
+      background: rgba(13, 13, 13, 0.96);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      align-items: center; padding: 0 8px;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 8px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+    .nav-item.active { color: #fff; }
+    .nav-pill {
+      padding: 8px 12px; border-radius: 14px;
+    }
+    .nav-item.active .nav-pill { background: var(--metallic); color: #000; }
+    .badge-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 9px; font-weight: 900;
+      background: rgba(34, 197, 94, 0.14); color: #22c55e;
+    }
+    .badge-amber { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+    .slider-bar { height: 4px; background: #262626; border-radius: 999px; position: relative; margin: 6px 0; }
+    .slider-fill { height: 100%; background: #d1d5db; border-radius: 999px; }
+    .slider-knob {
+      width: 14px; height: 14px; border-radius: 999px; background: #fff;
+      position: absolute; top: -5px;
+    }
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cat-tile {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="board-header">
+    <div>
+      <h1>Buzzit — Mobile UI Screen Board (390 × 844)</h1>
+      <p>Dark obsidian + brushed silver design system. Screenshot any frame to upload into Google Stitch or import via Figma.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- SCREEN 1: HOME -->
+    <div class="frame-wrap">
+      <div class="frame-label">01 · Home Dashboard</div>
+      <div class="phone">
+        <div class="app-header">
+          <div class="brand"><div class="bz-badge">BZ</div><div class="brand-name">Buzzit</div></div>
+          <div class="header-icons"><span>🌐</span><span>🔔</span><span class="notif-dot">2</span></div>
+        </div>
+        <div class="content">
+          <div class="hero-card">
+            <div class="row-start">
+              <div>
+                <div class="eyebrow-dark">Total Portfolio</div>
+                <div class="hero-val">₹17,420</div>
+              </div>
+              <div style="text-align:right">
+                <div class="pill-dark">↗ +22%</div>
+                <div style="font-size:9px;font-weight:900;opacity:0.55;margin-top:8px">SHOW CHART</div>
+              </div>
+            </div>
+            <div class="hero-split">
+              <div><div class="eyebrow-dark">Invested</div><div class="hero-sub-val">₹14,280</div></div>
+              <div><div class="eyebrow-dark">Returns</div><div class="hero-sub-val">+₹3,140</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div class="title-sm">Portfolio Holdings</div>
+                <div style="font-size:10px;font-weight:700;margin-top:2px" class="green">Auto-Detect Active (SMS + Notif)</div>
+              </div>
+              <div style="font-size:14px;font-weight:900">₹17,420</div>
+            </div>
+            <div class="row-between"><span class="eyebrow">Pending (Auto-Sweeps at ₹100)</span><span style="font-size:10px;font-weight:900">₹42/₹100</span></div>
+            <div class="track"><div class="fill" style="width:42%"></div></div>
+          </div>
+
+          <div class="row-between"><span class="eyebrow">Recent Activity</span><span style="font-size:10px;font-weight:900">₹17 COLLECTED</span></div>
+          <div class="activity-item">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="emoji-box">🍔</div>
+              <div><div style="font-size:14px;font-weight:700">Zomato</div><div class="eyebrow">₹247 SPENT • AUTO</div></div>
+            </div>
+            <div style="font-size:13px;font-weight:900">+ ₹3</div>
+          </div>
+          <div class="activity-item">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="emoji-box">🚗</div>
+              <div><div style="font-size:14px;font-weight:700">Uber</div><div class="eyebrow">₹184 SPENT • AUTO</div></div>
+            </div>
+            <div style="font-size:13px;font-weight:900">+ ₹6</div>
+          </div>
+
+          <div class="btn-row">
+            <div class="btn-silver">+ Add Money</div>
+            <div class="btn-outline">Log Spend</div>
+          </div>
+
+          <div class="dashed-card row-between">
+            <div><div style="font-size:14px;font-weight:700">Daily Auto-Deposit</div><div class="eyebrow">₹50/DAY • AUTOMATED</div></div>
+            <div style="width:40px;height:22px;border-radius:999px;background:#9ca3af;position:relative"><div style="width:18px;height:18px;border-radius:999px;background:#fff;position:absolute;top:2px;right:2px"></div></div>
+          </div>
+        </div>
+        <div class="fab">🤖</div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><div class="nav-pill">🏠</div>Home</div>
+          <div class="nav-item"><div class="nav-pill">📈</div>Wealth Lab</div>
+          <div class="nav-item"><div class="nav-pill">🔥</div>Streaks</div>
+          <div class="nav-item"><div class="nav-pill">💼</div>Budget</div>
+          <div class="nav-item"><div class="nav-pill">👤</div>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: WEALTH LAB -->
+    <div class="frame-wrap">
+      <div class="frame-label">02 · Wealth Lab & SIP</div>
+      <div class="phone">
+        <div class="app-header">
+          <div class="brand"><div class="bz-badge">BZ</div><div class="brand-name">Buzzit</div></div>
+          <div class="header-icons"><span>🌐</span><span>🔔</span><span class="notif-dot">2</span></div>
+        </div>
+        <div class="content">
+          <div>
+            <div style="font-size:21px;font-weight:900;text-transform:uppercase">Wealth Lab</div>
+            <div style="font-size:12px;color:#808080;margin-top:2px">Experiment with your financial future</div>
+          </div>
+          <div class="row-between"><span class="eyebrow">Active Goals</span><span class="btn-outline" style="height:28px;padding:0 12px;font-size:10px">+ New Goal</span></div>
+          <div class="card">
+            <div class="row-between">
+              <div><div class="title-sm">Dream House</div><div class="eyebrow">₹5,00,000 Target</div></div>
+              <div style="background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;font-size:10px;font-weight:900">24%</div>
+            </div>
+            <div class="track"><div class="fill" style="width:24%"></div></div>
+            <div class="row-between"><span class="eyebrow">Saved: ₹1,20,000</span><span style="font-size:10px;font-weight:900">₹5,00,000</span></div>
+          </div>
+
+          <div class="card">
+            <div class="title-sm">SIP Calculator</div>
+            <div>
+              <div class="row-between"><span class="eyebrow">Monthly Investment</span><span style="font-size:12px;font-weight:900">₹5,000</span></div>
+              <div class="slider-bar"><div class="slider-fill" style="width:15%"></div><div class="slider-knob" style="left:14%"></div></div>
+            </div>
+            <div>
+              <div class="row-between"><span class="eyebrow">Investment Period</span><span style="font-size:12px;font-weight:900">10 years</span></div>
+              <div class="slider-bar"><div class="slider-fill" style="width:33%"></div><div class="slider-knob" style="left:32%"></div></div>
+            </div>
+            <div>
+              <div class="row-between"><span class="eyebrow">Expected Returns (%)</span><span style="font-size:12px;font-weight:900">12%</span></div>
+              <div class="slider-bar"><div class="slider-fill" style="width:28%"></div><div class="slider-knob" style="left:27%"></div></div>
+            </div>
+            <div class="btn-row">
+              <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:14px;text-align:center">
+                <div class="eyebrow">Total Value</div>
+                <div style="font-size:16px;font-weight:900;margin-top:4px">₹11,61,695</div>
+              </div>
+              <div style="background:var(--metallic);color:#000;border-radius:20px;padding:14px;text-align:center">
+                <div class="eyebrow-dark">Wealth Gained</div>
+                <div style="font-size:16px;font-weight:900;margin-top:4px">₹5,61,695</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fab">🤖</div>
+        <div class="bottom-nav">
+          <div class="nav-item"><div class="nav-pill">🏠</div>Home</div>
+          <div class="nav-item active"><div class="nav-pill">📈</div>Wealth Lab</div>
+          <div class="nav-item"><div class="nav-pill">🔥</div>Streaks</div>
+          <div class="nav-item"><div class="nav-pill">💼</div>Budget</div>
+          <div class="nav-item"><div class="nav-pill">👤</div>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: STREAKS -->
+    <div class="frame-wrap">
+      <div class="frame-label">03 · Streaks & Rewards</div>
+      <div class="phone">
+        <div class="app-header">
+          <div class="brand"><div class="bz-badge">BZ</div><div class="brand-name">Buzzit</div></div>
+          <div class="header-icons"><span>🌐</span><span>🔔</span><span class="notif-dot">2</span></div>
+        </div>
+        <div class="content">
+          <div class="card" style="align-items:center;text-align:center;padding:26px 20px;gap:16px">
+            <div style="position:relative">
+              <div style="width:96px;height:96px;border-radius:999px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:44px">🔥</div>
+              <div style="position:absolute;bottom:-4px;right:-4px;width:38px;height:38px;border-radius:999px;background:#fff;color:#000;border:4px solid #0d0d0d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px">x7</div>
+            </div>
+            <div>
+              <div style="font-size:24px;font-weight:900">7 DAY STREAK</div>
+              <div class="eyebrow" style="margin-top:4px">Consistency is the new wealth.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border:1px solid var(--border);padding:8px 16px;border-radius:999px;font-size:10px;font-weight:900">★ 1250 REWARD POINTS</div>
+            <div class="hero-split" style="width:100%;margin-top:4px;border-top-color:var(--border)">
+              <div><div class="eyebrow">Longest</div><div style="font-size:14px;font-weight:900;margin-top:2px">12 DAYS</div></div>
+              <div><div class="eyebrow">Rank</div><div style="font-size:14px;font-weight:900;margin-top:2px">PRO SCOUT</div></div>
+            </div>
+          </div>
+
+          <div class="eyebrow">🏆 Achievements</div>
+          <div class="activity-item">
+            <div style="display:flex;gap:12px;align-items:center"><div class="emoji-box">🎯</div><div><div class="title-sm">First Investment</div><div class="eyebrow">+100 Points</div></div></div>
+            <span class="green">✔</span>
+          </div>
+          <div class="activity-item">
+            <div style="display:flex;gap:12px;align-items:center"><div class="emoji-box">🔥</div><div><div class="title-sm">3 Day Streak</div><div class="eyebrow">+150 Points</div></div></div>
+            <span class="green">✔</span>
+          </div>
+          <div class="activity-item" style="opacity:0.4">
+            <div style="display:flex;gap:12px;align-items:center"><div class="emoji-box">🏆</div><div><div class="title-sm">14 Day Streak</div><div class="eyebrow">+500 Points</div></div></div>
+            <span>○</span>
+          </div>
+        </div>
+        <div class="fab">🤖</div>
+        <div class="bottom-nav">
+          <div class="nav-item"><div class="nav-pill">🏠</div>Home</div>
+          <div class="nav-item"><div class="nav-pill">📈</div>Wealth Lab</div>
+          <div class="nav-item active"><div class="nav-pill">🔥</div>Streaks</div>
+          <div class="nav-item"><div class="nav-pill">💼</div>Budget</div>
+          <div class="nav-item"><div class="nav-pill">👤</div>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: BUDGET -->
+    <div class="frame-wrap">
+      <div class="frame-label">04 · Budget Control</div>
+      <div class="phone">
+        <div class="app-header">
+          <div class="brand"><div class="bz-badge">BZ</div><div class="brand-name">Buzzit</div></div>
+          <div class="header-icons"><span>🌐</span><span>🔔</span><span class="notif-dot">2</span></div>
+        </div>
+        <div class="content">
+          <div>
+            <div style="font-size:20px;font-weight:900;text-transform:uppercase">Budget Control</div>
+            <div class="eyebrow" style="margin-top:2px">Stay on track with your spending</div>
+          </div>
+          <div class="card">
+            <div class="row-between"><span class="eyebrow">Monthly Limit</span><span style="font-size:12px;font-weight:900">₹30,000</span></div>
+            <div class="slider-bar"><div class="slider-fill" style="width:22%"></div><div class="slider-knob" style="left:21%"></div></div>
+            <div class="row-between" style="align-items:flex-end">
+              <div><div class="eyebrow">Total Spent</div><div style="font-size:28px;font-weight:900">₹10,000</div></div>
+              <div class="badge-pill">✓ ₹20,000 LEFT</div>
+            </div>
+            <div class="track" style="height:8px"><div class="fill" style="width:33%"></div></div>
+
+            <div style="display:flex;justify-content:center;padding:12px 0">
+              <div style="width:150px;height:150px;border-radius:999px;background:conic-gradient(#f59e0b 0 48%, #10b981 48% 80%, #ef4444 80% 100%);display:flex;align-items:center;justify-content:center">
+                <div style="width:106px;height:106px;border-radius:999px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center">
+                  <div class="eyebrow">Usage</div>
+                  <div style="font-size:18px;font-weight:900">33%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cat-grid">
+              <div class="cat-tile"><div class="eyebrow amber">Food &amp; Dining</div><div style="font-size:13px;font-weight:900;margin-top:4px">₹4,850</div></div>
+              <div class="cat-tile"><div class="eyebrow green">Shopping</div><div style="font-size:13px;font-weight:900;margin-top:4px">₹3,200</div></div>
+              <div class="cat-tile"><div class="eyebrow" style="color:#ef4444">Transport</div><div style="font-size:13px;font-weight:900;margin-top:4px">₹1,950</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="fab">🤖</div>
+        <div class="bottom-nav">
+          <div class="nav-item"><div class="nav-pill">🏠</div>Home</div>
+          <div class="nav-item"><div class="nav-pill">📈</div>Wealth Lab</div>
+          <div class="nav-item"><div class="nav-pill">🔥</div>Streaks</div>
+          <div class="nav-item active"><div class="nav-pill">💼</div>Budget</div>
+          <div class="nav-item"><div class="nav-pill">👤</div>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: PROFILE & AUTO DETECT -->
+    <div class="frame-wrap">
+      <div class="frame-label">05 · Profile &amp; Kotlin Detector</div>
+      <div class="phone">
+        <div class="app-header">
+          <div class="brand"><div class="bz-badge">BZ</div><div class="brand-name">Buzzit</div></div>
+          <div class="header-icons"><span>🌐</span><span>🔔</span><span class="notif-dot">2</span></div>
+        </div>
+        <div class="content">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0">
+            <div style="width:76px;height:76px;border-radius:999px;background:rgba(255,255,255,0.08);border:3px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">IU</div>
+            <div style="font-size:18px;font-weight:900">Investor User</div>
+            <div style="font-size:11px;color:#808080">user@buzzit.ai • Pro Member</div>
+          </div>
+
+          <div class="card">
+            <div class="row-between"><div class="title-sm">Auto Round-Up Detection</div><span class="badge-pill">NATIVE READY</span></div>
+            <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px">
+              <div class="row-between"><span style="font-size:12px;font-weight:800">1. Bank &amp; UPI SMS</span><span class="badge-pill">ACTIVE</span></div>
+              <div class="btn-row"><div class="btn-silver" style="height:36px;font-size:10px">SMS Granted</div><div class="btn-outline" style="height:36px;font-size:10px">Sync SMS</div></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px">
+              <div class="row-between"><span style="font-size:12px;font-weight:800">2. UPI Notifications</span><span class="badge-pill badge-amber">OFF</span></div>
+              <div class="btn-row"><div class="btn-silver" style="height:36px;font-size:10px">Enable Access</div><div class="btn-outline" style="height:36px;font-size:10px">App Info</div></div>
+            </div>
+            <div style="background:rgba(0,0,0,0.45);border-radius:14px;padding:10px">
+              <div class="eyebrow" style="margin-bottom:4px">Recent Detector Activity</div>
+              <div class="row-between" style="font-size:10px"><span>SMS • HDFCBK</span><span class="green" style="font-weight:800">MATCHED ₹247</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between"><div class="title-sm">Round-Up Settings</div><span style="font-size:13px;font-weight:900">₹10</span></div>
+            <div class="slider-bar"><div class="slider-fill" style="width:10%"></div><div class="slider-knob" style="left:8%"></div></div>
+          </div>
+        </div>
+        <div class="fab">🤖</div>
+        <div class="bottom-nav">
+          <div class="nav-item"><div class="nav-pill">🏠</div>Home</div>
+          <div class="nav-item"><div class="nav-pill">📈</div>Wealth Lab</div>
+          <div class="nav-item"><div class="nav-pill">🔥</div>Streaks</div>
+          <div class="nav-item"><div class="nav-pill">💼</div>Budget</div>
+          <div class="nav-item active"><div class="nav-pill">👤</div>Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: AI CHAT -->
+    <div class="frame-wrap">
+      <div class="frame-label">06 · Buzzit AI Assistant</div>
+      <div class="phone" style="justify-content:flex-end;background:rgba(0,0,0,0.85)">
+        <div style="height:75%;background:#121212;border-top-left-radius:32px;border-top-right-radius:32px;border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column">
+          <div style="background:#fff;color:#000;padding:16px 20px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;font-weight:900;letter-spacing:2px">🧠 BUZZIT AI</span>
+            <span style="font-weight:900">✕</span>
+          </div>
+          <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="align-self:flex-start;max-width:82%;background:rgba(255,255,255,0.06);border:1px solid var(--border);padding:12px 14px;border-radius:20px;border-top-left-radius:4px;font-size:12px;line-height:1.5">
+              👋 Hi! I'm Buzzit AI. Ask me anything about micro-investing!
+            </div>
+            <div style="align-self:flex-end;max-width:82%;background:#fff;color:#000;padding:12px 14px;border-radius:20px;border-top-right-radius:4px;font-size:12px;font-weight:700">
+              How does the ₹100 auto-sweep work?
+            </div>
+            <div style="align-self:flex-start;max-width:82%;background:rgba(255,255,255,0.06);border:1px solid var(--border);padding:12px 14px;border-radius:20px;border-top-left-radius:4px;font-size:12px;line-height:1.5">
+              Every UPI/SMS spend rounds up to your chosen ₹10–₹100 step. Once pending spare change hits ₹100, Buzzit sweeps ₹100 into your portfolio automatically.
+            </div>
+          </div>
+          <div style="padding:14px;border-top:1px solid var(--border);display:flex;gap:10px">
+            <div style="flex:1;height:44px;border-radius:999px;background:rgba(0,0,0,0.6);border:1px solid var(--border);display:flex;align-items:center;padding:0 16px;font-size:10px;color:#6b7280;font-weight:800">TYPE A MESSAGE...</div>
+            <div style="width:44px;height:44px;border-radius:999px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
