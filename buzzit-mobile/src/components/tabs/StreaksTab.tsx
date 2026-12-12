@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Award, CheckCircle2, Flame, Lock, Star, Trophy, Zap } from 'lucide-react-native';
 import { useBuzzit } from '../../lib/store';
 import { CircularProgressRing, WaveSparkline } from '../charts/SvgCharts';
@@ -14,7 +13,7 @@ export const StreaksTab = () => {
     (unlockedList.length / Math.max(streak.achievements.length, 1)) * 100
   );
 
-  const ringColors = ['#22C55E', '#E5E7EB', '#F59E0B'];
+  const ringColors = ['#22C55E', '#3B82F6', '#F59E0B'];
 
   return (
     <View style={styles.root}>
@@ -37,10 +36,10 @@ export const StreaksTab = () => {
             <Trophy size={14} color="#F59E0B" />
             <Text style={styles.ghostPillText}>Longest: {streak.longestStreak} Days</Text>
           </View>
-          <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.silverPill}>
-            <Award size={14} color="#000" />
+          <View style={styles.silverPill}>
+            <Award size={14} color="#FFFFFF" />
             <Text style={styles.silverPillText}>Pro Scout</Text>
-          </LinearGradient>
+          </View>
         </View>
       </View>
 
@@ -156,10 +155,10 @@ const styles = StyleSheet.create({
   heroWrap: { paddingHorizontal: 16, paddingTop: 10, gap: 12 },
   heroHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   eyebrowMuted: {
-    color: '#9ca3af',
+    color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1.2,
+    fontWeight: '700',
+    letterSpacing: 1.1,
     textTransform: 'uppercase',
   },
   emeraldPill: {
@@ -170,16 +169,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
-  emeraldPillText: { color: '#22c55e', fontSize: 11, fontWeight: '800' },
+  emeraldPillText: { color: '#22C55E', fontSize: 11, fontWeight: '800' },
   pointsRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
-  pointsBig: { color: '#fff', fontSize: 34, fontWeight: '900', letterSpacing: -0.8 },
-  pointsSub: { color: '#9ca3af', fontSize: 12, fontWeight: '600', textAlign: 'right', flex: 1 },
+  pointsBig: { color: '#FFFFFF', fontSize: 34, fontWeight: '800', letterSpacing: -0.8 },
+  pointsSub: { color: '#94A3B8', fontSize: 12, fontWeight: '600', textAlign: 'right', flex: 1 },
   pillsRow: { flexDirection: 'row', gap: 10 },
   ghostPill: {
     flex: 1,
     height: 38,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.10)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.15)',
     flexDirection: 'row',
@@ -187,17 +186,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  ghostPillText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+  ghostPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   silverPill: {
     flex: 1,
     height: 38,
     borderRadius: 999,
+    backgroundColor: '#2563EB',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
   },
-  silverPillText: { color: '#000', fontSize: 12, fontWeight: '900' },
+  silverPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
   carouselHeader: {
     paddingHorizontal: 16,
@@ -205,58 +205,58 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  viewAllText: { color: '#9ca3af', fontSize: 12, fontWeight: '700' },
+  viewAllText: { color: '#94A3B8', fontSize: 12, fontWeight: '700' },
   carouselList: { paddingHorizontal: 16, gap: 12 },
   peekCardPrimary: {
     width: 292,
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
-  ringPct: { color: '#fff', fontSize: 11, fontWeight: '900' },
+  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
   peekBody: { flex: 1, gap: 4 },
   peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  peekTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  peekTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
   ratioChip: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: '#172554',
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  ratioChipText: { color: '#e5e7eb', fontSize: 10, fontWeight: '800' },
-  peekDesc: { color: '#808080', fontSize: 11 },
+  ratioChipText: { color: '#93C5FD', fontSize: 10, fontWeight: '800' },
+  peekDesc: { color: '#94A3B8', fontSize: 11 },
   peekCardSecondary: {
     width: 220,
-    backgroundColor: '#1c1c1c',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  ptsGreen: { color: '#22c55e', fontSize: 11, fontWeight: '700', marginTop: 3 },
+  ptsGreen: { color: '#22C55E', fontSize: 11, fontWeight: '700', marginTop: 3 },
   starIconCircle: {
     width: 36,
     height: 36,
     borderRadius: 999,
-    backgroundColor: 'rgba(34,197,94,0.14)',
+    backgroundColor: 'rgba(34,197,94,0.15)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   bottomSheet: {
     flex: 1,
-    backgroundColor: '#0d0d0d',
+    backgroundColor: '#0D1117',
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.09)',
+    borderTopColor: '#262D38',
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 28,
@@ -266,15 +266,15 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    backgroundColor: '#262D38',
     alignSelf: 'center',
   },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sheetTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  sheetTitle: { color: '#F8FAFC', fontSize: 16, fontWeight: '800' },
   groupedList: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     overflow: 'hidden',
   },
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  achDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.07)' },
+  achDivider: { borderBottomWidth: 1, borderBottomColor: '#262D38' },
   achLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   achInner: {
     width: 32,
@@ -293,16 +293,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  achName: { color: '#fff', fontSize: 14, fontWeight: '800' },
+  achName: { color: '#F8FAFC', fontSize: 14, fontWeight: '800' },
   achPts: { fontSize: 11, fontWeight: '700', marginTop: 1 },
   lockedStack: { gap: 10 },
   lockedCard: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderRadius: 20,
     padding: 14,
-    borderWidth: 1.5,
+    borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: 'rgba(255,255,255,0.14)',
+    borderColor: '#262D38',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -311,9 +311,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 14,
-    backgroundColor: '#1c1c1c',
+    backgroundColor: '#1C222D',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  lockedPts: { color: '#808080', fontSize: 11, marginTop: 1 },
+  lockedPts: { color: '#94A3B8', fontSize: 11, marginTop: 1 },
 });

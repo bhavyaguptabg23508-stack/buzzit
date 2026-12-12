@@ -42,7 +42,7 @@ export const AiAssistantModal = () => {
   return (
     <>
       <Pressable style={styles.fab} onPress={() => setIsOpen(true)}>
-        <Bot size={28} color="#000" />
+        <Bot size={26} color="#FFFFFF" />
       </Pressable>
 
       <Modal visible={isOpen} transparent animationType="slide">
@@ -53,11 +53,11 @@ export const AiAssistantModal = () => {
           <View style={styles.sheet}>
             <View style={styles.header}>
               <View style={styles.headerTitleRow}>
-                <Brain size={16} color="#000" />
+                <Brain size={16} color="#FFFFFF" />
                 <Text style={styles.headerTitle}>BUZZIT AI</Text>
               </View>
               <Pressable style={styles.closeBtn} onPress={() => setIsOpen(false)}>
-                <X size={18} color="#000" />
+                <X size={18} color="#FFFFFF" />
               </Pressable>
             </View>
 
@@ -95,7 +95,7 @@ export const AiAssistantModal = () => {
                 style={styles.input}
               />
               <Pressable style={styles.sendBtn} onPress={handleSend}>
-                <Send size={16} color="#000" />
+                <Send size={16} color="#FFFFFF" />
               </Pressable>
             </View>
           </View>
@@ -110,30 +110,32 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 96,
     right: 18,
-    width: 58,
-    height: 58,
+    width: 54,
+    height: 54,
     borderRadius: 999,
-    backgroundColor: '#fff',
+    backgroundColor: '#2563EB',
+    borderWidth: 2,
+    borderColor: '#3B82F6',
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 10,
   },
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: 'rgba(0,0,0,0.75)',
     justifyContent: 'flex-end',
     padding: 16,
   },
   sheet: {
     height: '72%',
-    backgroundColor: '#121212',
+    backgroundColor: '#0D1117',
     borderRadius: 32,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     overflow: 'hidden',
   },
   header: {
-    backgroundColor: '#fff',
+    backgroundColor: '#16368F',
     paddingHorizontal: 20,
     paddingVertical: 16,
     flexDirection: 'row',
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  headerTitle: { color: '#000', fontSize: 12, fontWeight: '900', letterSpacing: 2.5 },
+  headerTitle: { color: '#FFFFFF', fontSize: 12, fontWeight: '900', letterSpacing: 2.5 },
   closeBtn: { padding: 4 },
   messagesScroll: { flex: 1 },
   messagesContent: { padding: 16, gap: 12 },
@@ -149,33 +151,33 @@ const styles = StyleSheet.create({
   msgRight: { justifyContent: 'flex-end' },
   msgLeft: { justifyContent: 'flex-start' },
   bubble: { maxWidth: '84%', padding: 14, borderRadius: 22 },
-  userBubble: { backgroundColor: '#fff', borderTopRightRadius: 4 },
+  userBubble: { backgroundColor: '#2563EB', borderTopRightRadius: 4 },
   botBubble: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     borderTopLeftRadius: 4,
   },
   msgText: { fontSize: 12, lineHeight: 18, fontWeight: '700' },
-  userText: { color: '#000' },
-  botText: { color: 'rgba(255,255,255,0.88)' },
+  userText: { color: '#FFFFFF' },
+  botText: { color: '#F8FAFC' },
   inputRow: {
     flexDirection: 'row',
     gap: 10,
     padding: 14,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.06)',
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    borderTopColor: '#262D38',
+    backgroundColor: '#161B22',
   },
   input: {
     flex: 1,
     height: 46,
     borderRadius: 999,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: '#262D38',
     paddingHorizontal: 18,
-    color: '#fff',
+    color: '#F8FAFC',
     fontSize: 11,
     fontWeight: '800',
   },
@@ -183,7 +185,7 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 999,
-    backgroundColor: '#fff',
+    backgroundColor: '#2563EB',
     alignItems: 'center',
     justifyContent: 'center',
   },

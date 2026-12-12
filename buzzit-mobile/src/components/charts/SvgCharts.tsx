@@ -97,6 +97,7 @@ export function WaveSparkline({
   pillText: string;
   variant?: 'home' | 'wealth' | 'streaks' | 'budget';
 }) {
+  const [width, setWidth] = useState(390);
   const paths: Record<typeof variant, { d: string; area: string; dotX: number; dotY: number; colX: number }> = {
     home: {
       d: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28',
@@ -131,25 +132,31 @@ export function WaveSparkline({
   const p = paths[variant];
 
   return (
-    <View style={styles.waveWrap}>
+    <View
+      style={styles.waveWrap}
+      onLayout={(e) => {
+        const w = e.nativeEvent.layout.width;
+        if (w > 0) setWidth(w);
+      }}
+    >
       <View style={styles.wavePill}>
         <Text style={styles.wavePillText}>{pillText}</Text>
       </View>
-      <Svg viewBox="0 0 390 66" width="100%" height={62} preserveAspectRatio="none">
+      <Svg viewBox="0 0 390 66" width={width} height={64} preserveAspectRatio="none">
         <Defs>
           <SvgGradient id="waveAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.18} />
+            <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.22} />
             <Stop offset="100%" stopColor="#FFFFFF" stopOpacity={0.0} />
           </SvgGradient>
           <SvgGradient id="waveColGrad" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0%" stopColor="#E5E7EB" stopOpacity={0.25} />
-            <Stop offset="100%" stopColor="#E5E7EB" stopOpacity={0.0} />
+            <Stop offset="0%" stopColor="#3B82F6" stopOpacity={0.35} />
+            <Stop offset="100%" stopColor="#3B82F6" stopOpacity={0.0} />
           </SvgGradient>
         </Defs>
         <Rect x={p.colX} y={p.dotY} width={24} height={66 - p.dotY} rx={4} fill="url(#waveColGrad)" />
         <Path d={p.area} fill="url(#waveAreaGrad)" />
-        <Path d={p.d} fill="none" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" />
-        <Circle cx={p.dotX} cy={p.dotY} r={4.5} fill="#FFFFFF" stroke="#6B7280" strokeWidth={2} />
+        <Path d={p.d} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeLinecap="round" />
+        <Circle cx={p.dotX} cy={p.dotY} r={4.5} fill="#FFFFFF" stroke="#2563EB" strokeWidth={2} />
       </Svg>
     </View>
   );
@@ -160,7 +167,7 @@ export function CircularProgressRing({
   strokeWidth = 5,
   progress = 0,
   color = '#22C55E',
-  trackColor = 'rgba(255,255,255,0.10)',
+  trackColor = '#262D38',
   children,
 }: {
   size?: number;
@@ -315,17 +322,18 @@ const styles = StyleSheet.create({
   wavePill: {
     position: 'absolute',
     right: '20%',
-    top: 2,
+    top: 0,
     zIndex: 10,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: '#2563EB',
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: 999,
+    elevation: 4,
   },
   wavePillText: {
-    color: '#000000',
-    fontSize: 10,
-    fontWeight: '900',
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '800',
   },
   ringCenter: {
     position: 'absolute',

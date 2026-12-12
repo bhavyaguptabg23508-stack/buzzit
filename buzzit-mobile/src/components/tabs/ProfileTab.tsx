@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Slider from '@react-native-community/slider';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
   Bell,
   Calculator,
@@ -84,9 +83,9 @@ export const ProfileTab = () => {
         </View>
 
         <Pressable style={styles.switchPillWrap} onPress={() => setLoginOpen(true)}>
-          <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.switchPill}>
+          <View style={styles.switchPill}>
             <Text style={styles.switchPillText}>Switch</Text>
-          </LinearGradient>
+          </View>
         </Pressable>
       </View>
 
@@ -136,7 +135,7 @@ export const ProfileTab = () => {
               <Text style={styles.peekSub}>Nearest ₹{roundupNearest}</Text>
             </View>
             <View style={styles.tuneCircle}>
-              <SlidersHorizontal size={16} color="#e5e7eb" />
+              <SlidersHorizontal size={16} color="#60A5FA" />
             </View>
           </View>
         </ScrollView>
@@ -192,11 +191,11 @@ export const ProfileTab = () => {
             </View>
             <View style={styles.listenerActions}>
               <Pressable style={styles.primaryActionWrap} onPress={() => void requestSmsPermission()}>
-                <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.primaryAction}>
+                <View style={styles.primaryAction}>
                   <Text style={styles.primaryActionText}>
                     {smsPermissionGranted ? 'SMS Granted' : 'Allow SMS Access'}
                   </Text>
-                </LinearGradient>
+                </View>
               </Pressable>
               <Pressable style={styles.secondaryAction} onPress={() => void syncSmsNow()}>
                 <RefreshCcw size={13} color="#fff" />
@@ -233,11 +232,11 @@ export const ProfileTab = () => {
                 style={styles.primaryActionWrap}
                 onPress={() => void requestNotificationAccess()}
               >
-                <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.primaryAction}>
+                <View style={styles.primaryAction}>
                   <Text style={styles.primaryActionText}>
                     {notificationAccessEnabled ? 'Settings' : 'Enable Access'}
                   </Text>
-                </LinearGradient>
+                </View>
               </Pressable>
               <Pressable style={styles.secondaryAction} onPress={() => void openBuzzitAppInfo()}>
                 <Settings size={13} color="#fff" />
@@ -294,9 +293,9 @@ export const ProfileTab = () => {
             step={10}
             value={roundupNearest}
             onValueChange={setRoundupNearest}
-            minimumTrackTintColor="#e5e7eb"
-            maximumTrackTintColor="#262626"
-            thumbTintColor="#ffffff"
+            minimumTrackTintColor="#2563EB"
+            maximumTrackTintColor="#262D38"
+            thumbTintColor="#FFFFFF"
           />
         </View>
 
@@ -311,7 +310,7 @@ export const ProfileTab = () => {
                 onPress={item.onPress}
               >
                 <View style={styles.menuLeft}>
-                  <Icon size={18} color="#e5e7eb" />
+                  <Icon size={18} color="#60A5FA" />
                   <Text style={styles.menuLabel}>{item.label}</Text>
                 </View>
                 <ChevronRight size={17} color="#808080" />
@@ -363,10 +362,15 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   proPillText: { color: '#22c55e', fontSize: 9, fontWeight: '900' },
-  emailText: { color: '#9ca3af', fontSize: 12 },
+  emailText: { color: '#94A3B8', fontSize: 12 },
   switchPillWrap: {},
-  switchPill: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
-  switchPillText: { color: '#000', fontSize: 12, fontWeight: '900' },
+  switchPill: {
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    backgroundColor: '#2563EB',
+  },
+  switchPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   carouselSection: { paddingTop: 16, paddingBottom: 18, gap: 10 },
   carouselHeader: {
     paddingHorizontal: 16,
@@ -375,19 +379,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   eyebrowMuted: {
-    color: '#9ca3af',
+    color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1.2,
+    fontWeight: '700',
+    letterSpacing: 1.1,
     textTransform: 'uppercase',
   },
-  nativeStatusLink: { color: '#22c55e', fontSize: 12, fontWeight: '700' },
+  nativeStatusLink: { color: '#22C55E', fontSize: 12, fontWeight: '700' },
   carouselList: { paddingHorizontal: 16, gap: 12 },
   peekCardPrimary: {
     width: 272,
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     padding: 14,
     flexDirection: 'row',
@@ -396,35 +400,35 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   peekBody: { flex: 1, gap: 2 },
-  peekTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
-  peekDesc: { color: '#808080', fontSize: 11 },
+  peekTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
+  peekDesc: { color: '#94A3B8', fontSize: 11 },
   peekCardSecondary: {
     width: 215,
-    backgroundColor: '#1c1c1c',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  peekSub: { color: '#9ca3af', fontSize: 11, fontWeight: '700', marginTop: 3 },
+  peekSub: { color: '#60A5FA', fontSize: 11, fontWeight: '700', marginTop: 3 },
   tuneCircle: {
     width: 36,
     height: 36,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(37,99,235,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   bottomSheet: {
     flex: 1,
-    backgroundColor: '#0d0d0d',
+    backgroundColor: '#0D1117',
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.09)',
+    borderTopColor: '#262D38',
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 28,
@@ -434,70 +438,76 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    backgroundColor: '#262D38',
     alignSelf: 'center',
   },
   card: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderRadius: 24,
     padding: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     gap: 12,
   },
   cardHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   cardTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  cardTitle: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  cardTitle: { color: '#F8FAFC', fontSize: 15, fontWeight: '800' },
   statusPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
-  statusActive: { backgroundColor: 'rgba(34,197,94,0.14)' },
-  statusOff: { backgroundColor: 'rgba(245,158,11,0.14)' },
+  statusActive: { backgroundColor: 'rgba(34,197,94,0.15)' },
+  statusOff: { backgroundColor: 'rgba(245,158,11,0.15)' },
   statusText: { fontSize: 9, fontWeight: '900' },
-  listenerDesc: { color: '#9ca3af', fontSize: 12, lineHeight: 17 },
+  listenerDesc: { color: '#94A3B8', fontSize: 12, lineHeight: 17 },
   channelBox: {
-    backgroundColor: '#1c1c1c',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.07)',
+    borderColor: '#262D38',
     borderRadius: 18,
     padding: 12,
     gap: 10,
   },
   channelTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  channelTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  channelTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
   listenerActions: { flexDirection: 'row', gap: 8 },
   primaryActionWrap: { flex: 1 },
-  primaryAction: { height: 38, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  primaryActionText: { color: '#000', fontSize: 11, fontWeight: '900' },
+  primaryAction: {
+    height: 38,
+    borderRadius: 999,
+    backgroundColor: '#2563EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  primaryActionText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
   secondaryAction: {
     paddingHorizontal: 14,
     height: 38,
     borderRadius: 999,
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: '#262D38',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
   },
-  secondaryActionText: { color: '#fff', fontSize: 11, fontWeight: '800' },
-  restrictedHint: { color: '#9ca3af', fontSize: 10, lineHeight: 15 },
-  debugBox: { backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: 14, padding: 12, gap: 6 },
+  secondaryActionText: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
+  restrictedHint: { color: '#94A3B8', fontSize: 10, lineHeight: 15 },
+  debugBox: { backgroundColor: '#0D1117', borderRadius: 14, padding: 12, gap: 6, borderWidth: 1, borderColor: '#262D38' },
   debugHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  debugTitle: { color: '#808080', fontSize: 9, fontWeight: '900', letterSpacing: 1.5 },
+  debugTitle: { color: '#94A3B8', fontSize: 9, fontWeight: '900', letterSpacing: 1.5 },
   clearBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  clearText: { color: '#808080', fontSize: 10, fontWeight: '700' },
-  debugEmpty: { color: '#6b7280', fontSize: 11 },
+  clearText: { color: '#94A3B8', fontSize: 10, fontWeight: '700' },
+  debugEmpty: { color: '#94A3B8', fontSize: 11 },
   debugRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  debugMeta: { color: '#d1d5db', fontSize: 10, flex: 1 },
-  debugStatus: { color: '#f59e0b', fontSize: 10, fontWeight: '800' },
-  debugMatched: { color: '#22c55e' },
+  debugMeta: { color: '#F8FAFC', fontSize: 10, flex: 1 },
+  debugStatus: { color: '#F59E0B', fontSize: 10, fontWeight: '800' },
+  debugMatched: { color: '#22C55E' },
   sliderHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sliderVal: { color: '#e5e7eb', fontSize: 13, fontWeight: '900' },
+  sliderVal: { color: '#60A5FA', fontSize: 13, fontWeight: '900' },
   menuCard: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     overflow: 'hidden',
   },
   menuRow: {
@@ -506,8 +516,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  menuBorder: { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.07)' },
+  menuBorder: { borderBottomWidth: 1, borderBottomColor: '#262D38' },
   menuLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  menuLabel: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  footerText: { color: '#808080', fontSize: 11, textAlign: 'center', paddingVertical: 6 },
+  menuLabel: { color: '#F8FAFC', fontSize: 14, fontWeight: '700' },
+  footerText: { color: '#94A3B8', fontSize: 11, textAlign: 'center', paddingVertical: 6 },
 });

@@ -9,78 +9,78 @@ interface WaveSparklineProps {
   badgeText?: string;
 }
 
-const PATH_CONFIG: Record<SparkVariant, { d: string; fill: string; dotX: number; dotY: number }> = {
+const PATH_CONFIG: Record<SparkVariant, { d: string; fill: string; dotX: number; dotY: number; colX: number }> = {
   home: {
-    d: 'M0 78 C 40 72, 70 46, 110 56 C 145 64, 175 26, 215 36 C 245 44, 275 16, 300 24',
-    fill: 'M0 78 C 40 72, 70 46, 110 56 C 145 64, 175 26, 215 36 C 245 44, 275 16, 300 24 L 300 100 L 0 100 Z',
-    dotX: 224,
-    dotY: 36,
+    d: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28',
+    fill: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28 L390,66 L0,66 Z',
+    dotX: 286,
+    dotY: 22,
+    colX: 274,
   },
   wealth: {
-    d: 'M0 84 C 45 78, 80 62, 125 60 C 170 58, 200 32, 240 34 C 268 35, 285 18, 300 12',
-    fill: 'M0 84 C 45 78, 80 62, 125 60 C 170 58, 200 32, 240 34 C 268 35, 285 18, 300 12 L 300 100 L 0 100 Z',
-    dotX: 230,
-    dotY: 34,
+    d: 'M0,52 C60,50 110,42 170,36 C220,31 256,20 296,18 C332,16 360,12 390,10',
+    fill: 'M0,52 C60,50 110,42 170,36 C220,31 256,20 296,18 C332,16 360,12 390,10 L390,66 L0,66 Z',
+    dotX: 296,
+    dotY: 18,
+    colX: 284,
   },
   streaks: {
-    d: 'M0 80 C 40 60, 75 72, 115 48 C 155 24, 195 44, 235 28 C 262 18, 282 14, 300 16',
-    fill: 'M0 80 C 40 60, 75 72, 115 48 C 155 24, 195 44, 235 28 C 262 18, 282 14, 300 16 L 300 100 L 0 100 Z',
-    dotX: 220,
-    dotY: 33,
+    d: 'M0,54 C48,54 78,42 126,42 C174,42 204,28 248,26 C268,25 276,18 290,18 C326,18 352,24 390,16',
+    fill: 'M0,54 C48,54 78,42 126,42 C174,42 204,28 248,26 C268,25 276,18 290,18 C326,18 352,24 390,16 L390,66 L0,66 Z',
+    dotX: 290,
+    dotY: 18,
+    colX: 278,
   },
   budget: {
-    d: 'M0 64 C 45 50, 85 72, 130 58 C 175 44, 210 62, 250 40 C 275 28, 288 32, 300 26',
-    fill: 'M0 64 C 45 50, 85 72, 130 58 C 175 44, 210 62, 250 40 C 275 28, 288 32, 300 26 L 300 100 L 0 100 Z',
-    dotX: 215,
-    dotY: 51,
+    d: 'M0,52 C48,50 86,38 134,40 C184,42 214,28 254,28 C272,28 276,20 286,20 C316,20 348,30 390,26',
+    fill: 'M0,52 C48,50 86,38 134,40 C184,42 214,28 254,28 C272,28 276,20 286,20 C316,20 348,30 390,26 L390,66 L0,66 Z',
+    dotX: 286,
+    dotY: 20,
+    colX: 274,
   },
 };
 
 export const WaveSparkline = ({ variant = 'home', badgeText }: WaveSparklineProps) => {
   const cfg = PATH_CONFIG[variant];
   const gradId = `waveGrad-${variant}`;
-  const lineGradId = `lineGrad-${variant}`;
+  const colGradId = `colGlow-${variant}`;
 
   return (
-    <div className="relative h-24 w-full overflow-hidden rounded-2xl">
-      <svg
-        viewBox="0 0 300 100"
-        preserveAspectRatio="none"
-        className="w-full h-full block"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#9CA3AF" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#9CA3AF" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id={lineGradId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#9CA3AF" />
-            <stop offset="50%" stopColor="#E5E7EB" />
-            <stop offset="100%" stopColor="#D1D5DB" />
-          </linearGradient>
-        </defs>
-        <path d={cfg.fill} fill={`url(#${gradId})`} />
-        <path
-          d={cfg.d}
-          fill="none"
-          stroke={`url(#${lineGradId})`}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <circle cx={cfg.dotX} cy={cfg.dotY} r="4.5" fill="#141414" stroke="#E5E7EB" strokeWidth="2.5" />
-      </svg>
+    <div className="relative h-20 w-full overflow-hidden pt-2">
       {badgeText && (
         <div
-          className="absolute -translate-x-1/2 -translate-y-full px-2.5 py-0.5 rounded-full bg-white text-black text-[10px] font-black shadow-lg pointer-events-none whitespace-nowrap"
-          style={{
-            left: `${(cfg.dotX / 300) * 100}%`,
-            top: `${Math.max((cfg.dotY / 100) * 100 - 10, 24)}%`,
-          }}
+          className="absolute right-[22%] top-0 z-10 rounded-full bg-[#2563EB] text-white px-2.5 py-0.5 text-[11px] font-bold shadow-md tabular-nums pointer-events-none whitespace-nowrap"
         >
           {badgeText}
         </div>
       )}
+      <svg
+        viewBox="0 0 390 66"
+        preserveAspectRatio="none"
+        className="w-full h-[64px] block"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={colGradId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <rect x={cfg.colX} y={cfg.dotY} width="24" height={66 - cfg.dotY} rx="4" fill={`url(#${colGradId})`} />
+        <path d={cfg.fill} fill={`url(#${gradId})`} />
+        <path
+          d={cfg.d}
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle cx={cfg.dotX} cy={cfg.dotY} r="4.5" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
+      </svg>
     </div>
   );
 };
@@ -98,8 +98,8 @@ export const CircularProgressRing = ({
   size = 44,
   strokeWidth = 3.5,
   progress,
-  color = '#E5E7EB',
-  trackColor = 'rgba(255,255,255,0.1)',
+  color = '#22C55E',
+  trackColor = '#262D38',
   children,
 }: CircularProgressRingProps) => {
   const clamped = Math.max(0, Math.min(100, progress));

@@ -10,11 +10,11 @@ import { ProfileTab } from './tabs/ProfileTab';
 import {
   Home,
   Flame,
-  Wallet,
+  PieChart,
   UserCircle,
   Bell,
   Languages,
-  TrendingUp,
+  FlaskConical,
   Eye,
   EyeOff,
 } from 'lucide-react';
@@ -64,18 +64,18 @@ export const BuzzitApp = () => {
     toast({
       title: 'Language Updated',
       description: `App language set to ${langLabel}`,
-      className: 'grey-gradient-bg font-bold border-none text-black',
+      className: 'bg-[#2563EB] font-bold border-none text-white',
     });
   };
 
   const tabTitle = () => {
     switch (activeTab) {
-      case 'home': return 'Buzzit';
+      case 'home': return 'Home';
       case 'wealthlab': return t('wealthlab');
       case 'streaks': return t('streaks');
       case 'budget': return t('budget');
       case 'profile': return t('profile');
-      default: return 'Buzzit';
+      default: return 'Home';
     }
   };
 
@@ -93,41 +93,37 @@ export const BuzzitApp = () => {
   if (!mounted) return null;
 
   return (
-    <div className="phone-container bg-[#0D0D0D]">
-      {/* Scrollable Hybrid Stitch Canvas */}
+    <div className="phone-container bg-[#0D1117]">
+      {/* Scrollable Stitch Hybrid Dark Canvas (Royal Blue -> Midnight Navy -> Obsidian Dark) */}
       <div className="flex-1 overflow-y-auto scrollbar-hide relative">
-        {/* Top Metallic Obsidian Gradient Backdrop + Floating Pill Header */}
-        <div className="bg-gradient-to-b from-[#232326] via-[#171719] to-[#0D0D0D]">
-          <header className="px-4 pt-6 pb-3 flex justify-between items-center gap-2 sticky top-0 z-20 bg-[#1B1B1E]/80 backdrop-blur-xl">
+        <div className="bg-gradient-to-b from-[#16368F] via-[#0B1A42] to-[#0D1117] min-h-full">
+          <header className="px-4 pt-5 pb-2 flex justify-between items-center gap-2 sticky top-0 z-20 bg-[#16368F]/80 backdrop-blur-md">
             <button
               type="button"
               onClick={() => setActiveTab('home')}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 hover:bg-white/10 transition-colors shrink-0"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm pl-1.5 pr-3.5 py-1 hover:bg-white/15 transition-colors shrink-0"
             >
-              <span className="w-6 h-6 rounded-full grey-gradient-bg flex items-center justify-center text-black font-black text-[10px]">
+              <span className="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-black text-xs shadow-sm">
                 BZ
               </span>
-              <span className="text-xs font-black tracking-tight text-white uppercase">
-                {tabTitle()}
-              </span>
+              <span className="text-sm font-bold text-white">{tabTitle()}</span>
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setActiveTab('streaks')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 hover:bg-white/10 transition-colors"
+                className="rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-white px-3 py-1.5 text-xs font-bold hover:bg-white/15 transition-colors"
                 aria-label="Open streaks"
               >
-                <Flame className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-[11px] font-black text-white">{streak.currentStreak}d</span>
+                {streak.currentStreak}d Streak
               </button>
 
               {activeTab === 'home' ? (
                 <button
                   type="button"
                   onClick={() => setHideBalance((prev) => !prev)}
-                  className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 transition-colors"
+                  className="w-9 h-9 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/15 transition-colors"
                   aria-label={hideBalance ? 'Show balance' : 'Hide balance'}
                 >
                   {hideBalance ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -137,21 +133,21 @@ export const BuzzitApp = () => {
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 transition-colors focus:outline-none"
+                      className="w-9 h-9 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/15 transition-colors focus:outline-none"
                       aria-label="Change language"
                     >
                       <Languages className="w-4 h-4" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56 glass-card border-white/10 backdrop-blur-3xl">
-                    <DropdownMenuLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">
+                  <DropdownMenuContent align="end" className="w-56 bg-[#161B22] border-[#262D38] text-[#F8FAFC]">
+                    <DropdownMenuLabel className="text-[10px] uppercase font-black tracking-widest text-[#94A3B8]">
                       Select Language
                     </DropdownMenuLabel>
-                    <DropdownMenuSeparator className="bg-border" />
+                    <DropdownMenuSeparator className="bg-[#262D38]" />
                     {LANGUAGES.map((lang) => (
                       <DropdownMenuItem
                         key={lang.id}
-                        className="text-[10px] font-black uppercase focus:bg-primary focus:text-primary-foreground flex justify-between cursor-pointer py-2.5"
+                        className="text-[11px] font-bold uppercase focus:bg-[#2563EB] focus:text-white flex justify-between cursor-pointer py-2.5"
                         onSelect={() => handleLanguageChange(lang.id, lang.label)}
                       >
                         <span>{lang.label}</span>
@@ -165,31 +161,31 @@ export const BuzzitApp = () => {
                 <SheetTrigger asChild>
                   <button
                     type="button"
-                    className="relative w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 transition-colors focus:outline-none"
+                    className="relative w-9 h-9 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/15 transition-colors focus:outline-none"
                     aria-label="Notifications"
                   >
                     <Bell className="w-4 h-4" />
-                    <Badge className="absolute -top-1 -right-1 h-4 min-w-4 p-0 flex items-center justify-center grey-gradient-bg text-black font-black text-[8px] border-none shadow-lg">
+                    <Badge className="absolute -top-1 -right-1 h-[18px] min-w-[18px] px-1 flex items-center justify-center bg-[#2563EB] text-white font-bold text-[10px] border-none shadow-lg">
                       2
                     </Badge>
                   </button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[320px] glass-card border-none text-foreground p-0 backdrop-blur-3xl">
-                  <SheetHeader className="p-8 border-b border-border">
-                    <SheetTitle className="text-xl font-black flex items-center gap-3 text-foreground uppercase tracking-tighter">
-                      <Bell className="w-5 h-5" /> Notifications
+                <SheetContent side="right" className="w-[320px] bg-[#0D1117] border-l border-[#262D38] text-[#F8FAFC] p-0">
+                  <SheetHeader className="p-6 border-b border-[#262D38]">
+                    <SheetTitle className="text-lg font-black flex items-center gap-2 text-[#F8FAFC] uppercase tracking-tight">
+                      <Bell className="w-5 h-5 text-[#60A5FA]" /> Notifications
                     </SheetTitle>
                   </SheetHeader>
-                  <div className="p-6 space-y-3">
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                      <p className="text-xs font-black text-white">Auto-Sweep Milestone</p>
-                      <p className="text-[11px] text-muted-foreground">
-                        Every ₹100 accumulated in spare change sweeps directly into Digital Gold & ETFs.
+                  <div className="p-5 space-y-3">
+                    <div className="p-4 rounded-2xl bg-[#161B22] border border-[#262D38] space-y-1">
+                      <p className="text-xs font-bold text-white">Auto-Sweep Milestone</p>
+                      <p className="text-[11px] text-[#94A3B8]">
+                        Every ₹100 accumulated in spare change sweeps directly into Digital Gold &amp; ETFs.
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                      <p className="text-xs font-black text-white">{streak.currentStreak}-Day Bull Streak Active</p>
-                      <p className="text-[11px] text-muted-foreground">
+                    <div className="p-4 rounded-2xl bg-[#161B22] border border-[#262D38] space-y-1">
+                      <p className="text-xs font-bold text-white">{streak.currentStreak}-Day Bull Streak Active</p>
+                      <p className="text-[11px] text-[#94A3B8]">
                         {streak.totalRewardPoints} reward points earned so far. Keep saving daily!
                       </p>
                     </div>
@@ -199,90 +195,78 @@ export const BuzzitApp = () => {
             </div>
           </header>
 
-          {/* Active Tab Content (Hero + Carousel + Obsidian Bottom Sheet) */}
-          <main className="pb-24">{renderTab()}</main>
+          {/* Active Tab Content */}
+          <main className="pb-20">{renderTab()}</main>
         </div>
       </div>
 
-      {/* Stitch 5-Slot Bottom Navigation with Elevated Streaks Logo FAB */}
+      {/* Stitch 5-Slot Bottom Navigation: Wealth Lab • Streaks • [Home] • Budget • Profile */}
       <nav
-        aria-label="Main navigation"
-        className="h-20 bg-[#141414]/95 backdrop-blur-2xl border-t border-white/10 grid grid-cols-5 items-center px-2 pb-2 shrink-0 z-30"
+        aria-label="Primary navigation"
+        className="h-[72px] bg-[#161B22]/95 backdrop-blur-sm border-t border-[#262D38] grid grid-cols-5 items-center px-2 pb-1 shrink-0 z-30"
       >
-        <button
-          type="button"
-          onClick={() => setActiveTab('home')}
-          className={cn(
-            'flex flex-col items-center justify-center gap-1 py-1 transition-colors',
-            activeTab === 'home' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
-          )}
-        >
-          <Home className="w-5 h-5" />
-          <span className="text-[9px] font-extrabold uppercase tracking-wider">{t('home')}</span>
-        </button>
-
         <button
           type="button"
           onClick={() => setActiveTab('wealthlab')}
           className={cn(
-            'flex flex-col items-center justify-center gap-1 py-1 transition-colors',
-            activeTab === 'wealthlab' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+            'flex flex-col items-center justify-center gap-0.5 py-1 transition-colors',
+            activeTab === 'wealthlab' ? 'text-[#60A5FA]' : 'text-[#94A3B8] hover:text-white'
           )}
         >
-          <TrendingUp className="w-5 h-5" />
-          <span className="text-[9px] font-extrabold uppercase tracking-wider truncate max-w-[68px]">
-            {t('wealthlab')}
-          </span>
+          <FlaskConical className="w-5 h-5" />
+          <span className="text-[11px] font-bold truncate max-w-[70px]">{t('wealthlab')}</span>
         </button>
 
-        {/* Centered Elevated Streaks Logo FAB (Replaces Stitch Scanner Button) */}
-        <div className="flex flex-col items-center justify-center -mt-7">
+        <button
+          type="button"
+          onClick={() => setActiveTab('streaks')}
+          className={cn(
+            'flex flex-col items-center justify-center gap-0.5 py-1 transition-colors',
+            activeTab === 'streaks' ? 'text-[#60A5FA]' : 'text-[#94A3B8] hover:text-white'
+          )}
+        >
+          <Flame className="w-5 h-5" />
+          <span className="text-[11px] font-bold">{t('streaks')}</span>
+        </button>
+
+        {/* Centered Elevated Home FAB */}
+        <div className="flex justify-center items-center">
           <button
             type="button"
-            onClick={() => setActiveTab('streaks')}
-            aria-label={t('streaks')}
-            aria-current={activeTab === 'streaks' ? 'page' : undefined}
+            onClick={() => setActiveTab('home')}
+            aria-label={t('home')}
+            aria-current={activeTab === 'home' ? 'page' : undefined}
             className={cn(
-              'w-13 h-13 p-3.5 rounded-full flex items-center justify-center border-4 border-[#0D0D0D] shadow-2xl transition-transform active:scale-95',
-              activeTab === 'streaks'
-                ? 'grey-gradient-bg text-black scale-105 ring-2 ring-white/40'
-                : 'bg-[#262629] text-amber-400 hover:bg-[#323236]'
+              'w-12 h-12 -mt-6 rounded-full flex items-center justify-center ring-4 ring-[#0D1117] shadow-lg transition-transform active:scale-95',
+              activeTab === 'home' ? 'bg-[#3B82F6] text-white scale-105' : 'bg-[#2563EB] text-white hover:opacity-95'
             )}
           >
-            <Flame className={cn('w-6 h-6', activeTab === 'streaks' && 'fill-black')} />
+            <Home className="w-6 h-6" />
           </button>
-          <span
-            className={cn(
-              'text-[9px] font-extrabold uppercase tracking-wider mt-0.5',
-              activeTab === 'streaks' ? 'text-white' : 'text-zinc-500'
-            )}
-          >
-            {t('streaks')}
-          </span>
         </div>
 
         <button
           type="button"
           onClick={() => setActiveTab('budget')}
           className={cn(
-            'flex flex-col items-center justify-center gap-1 py-1 transition-colors',
-            activeTab === 'budget' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+            'flex flex-col items-center justify-center gap-0.5 py-1 transition-colors',
+            activeTab === 'budget' ? 'text-[#60A5FA]' : 'text-[#94A3B8] hover:text-white'
           )}
         >
-          <Wallet className="w-5 h-5" />
-          <span className="text-[9px] font-extrabold uppercase tracking-wider">{t('budget')}</span>
+          <PieChart className="w-5 h-5" />
+          <span className="text-[11px] font-bold">{t('budget')}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
           className={cn(
-            'flex flex-col items-center justify-center gap-1 py-1 transition-colors',
-            activeTab === 'profile' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+            'flex flex-col items-center justify-center gap-0.5 py-1 transition-colors',
+            activeTab === 'profile' ? 'text-[#60A5FA]' : 'text-[#94A3B8] hover:text-white'
           )}
         >
           <UserCircle className="w-5 h-5" />
-          <span className="text-[9px] font-extrabold uppercase tracking-wider">{t('profile')}</span>
+          <span className="text-[11px] font-bold">{t('profile')}</span>
         </button>
       </nav>
     </div>

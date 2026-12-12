@@ -27,8 +27,8 @@ export const SipCalculatorModal = ({
   const wealthGained = Math.max(futureValue - invested, 0);
 
   const donutData = [
-    { name: t('invested'), value: invested, color: '#4a4a4a' },
-    { name: t('returns'), value: wealthGained, color: '#a1a1a1' },
+    { name: t('invested'), value: invested, color: '#262D38' },
+    { name: t('returns'), value: wealthGained, color: '#22C55E' },
   ];
 
   return (
@@ -57,9 +57,9 @@ export const SipCalculatorModal = ({
                 step={500}
                 value={sipAmount}
                 onValueChange={setSipAmount}
-                minimumTrackTintColor="#d1d5db"
-                maximumTrackTintColor="#262626"
-                thumbTintColor="#ffffff"
+                minimumTrackTintColor="#2563EB"
+                maximumTrackTintColor="#262D38"
+                thumbTintColor="#FFFFFF"
               />
             </View>
 
@@ -74,9 +74,9 @@ export const SipCalculatorModal = ({
                 step={1}
                 value={sipYears}
                 onValueChange={setSipYears}
-                minimumTrackTintColor="#d1d5db"
-                maximumTrackTintColor="#262626"
-                thumbTintColor="#ffffff"
+                minimumTrackTintColor="#2563EB"
+                maximumTrackTintColor="#262D38"
+                thumbTintColor="#FFFFFF"
               />
             </View>
 
@@ -91,9 +91,9 @@ export const SipCalculatorModal = ({
                 step={0.5}
                 value={sipReturns}
                 onValueChange={setSipReturns}
-                minimumTrackTintColor="#d1d5db"
-                maximumTrackTintColor="#262626"
-                thumbTintColor="#ffffff"
+                minimumTrackTintColor="#2563EB"
+                maximumTrackTintColor="#262D38"
+                thumbTintColor="#FFFFFF"
               />
             </View>
 
@@ -103,7 +103,7 @@ export const SipCalculatorModal = ({
                 <Text style={styles.resultDarkVal}>₹{futureValue.toLocaleString()}</Text>
               </View>
               <LinearGradient
-                colors={['#e5e7eb', '#9ca3af', '#6b7280']}
+                colors={['#16368F', '#2563EB']}
                 style={styles.resultLightCard}
               >
                 <Text style={styles.resultLightLabel}>{t('wealth_gained')}</Text>
@@ -115,14 +115,14 @@ export const SipCalculatorModal = ({
               <DonutChart data={donutData} size={104} strokeWidth={14} />
               <View style={styles.legendCol}>
                 <View style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: '#4a4a4a' }]} />
+                  <View style={[styles.legendDot, { backgroundColor: '#262D38' }]} />
                   <View>
                     <Text style={styles.legendLabel}>{t('invested')}</Text>
                     <Text style={styles.legendValue}>₹{invested.toLocaleString()}</Text>
                   </View>
                 </View>
                 <View style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: '#a1a1a1' }]} />
+                  <View style={[styles.legendDot, { backgroundColor: '#22C55E' }]} />
                   <View>
                     <Text style={styles.legendLabel}>{t('returns')}</Text>
                     <Text style={styles.legendValue}>₹{wealthGained.toLocaleString()}</Text>
@@ -145,11 +145,11 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   card: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderRadius: 30,
     padding: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     maxHeight: '85%',
   },
   header: {
@@ -159,32 +159,32 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { color: '#fff', fontSize: 15, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
+  title: { color: '#F8FAFC', fontSize: 15, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
   closeBtn: { padding: 4 },
   body: { gap: 14 },
   sliderBlock: { gap: 4 },
   sliderHeader: { flexDirection: 'row', justifyContent: 'space-between' },
-  sliderLabel: { color: '#808080', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  sliderValue: { color: '#fff', fontSize: 12, fontWeight: '900' },
+  sliderLabel: { color: '#94A3B8', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
+  sliderValue: { color: '#F8FAFC', fontSize: 12, fontWeight: '900' },
   resultRow: { flexDirection: 'row', gap: 10 },
   resultDarkCard: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#1C222D',
     borderRadius: 20,
     padding: 14,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.06)',
+    borderColor: '#262D38',
   },
-  resultDarkLabel: { color: '#808080', fontSize: 9, fontWeight: '900', textTransform: 'uppercase', marginBottom: 3 },
-  resultDarkVal: { color: '#fff', fontSize: 16, fontWeight: '900' },
+  resultDarkLabel: { color: '#94A3B8', fontSize: 9, fontWeight: '900', textTransform: 'uppercase', marginBottom: 3 },
+  resultDarkVal: { color: '#60A5FA', fontSize: 16, fontWeight: '900' },
   resultLightCard: { flex: 1, borderRadius: 20, padding: 14, alignItems: 'center' },
-  resultLightLabel: { color: 'rgba(0,0,0,0.6)', fontSize: 9, fontWeight: '900', textTransform: 'uppercase', marginBottom: 3 },
-  resultLightVal: { color: '#000', fontSize: 16, fontWeight: '900' },
+  resultLightLabel: { color: 'rgba(255,255,255,0.8)', fontSize: 9, fontWeight: '900', textTransform: 'uppercase', marginBottom: 3 },
+  resultLightVal: { color: '#FFFFFF', fontSize: 16, fontWeight: '900' },
   chartRow: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingTop: 4 },
   legendCol: { flex: 1, gap: 10 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   legendDot: { width: 10, height: 10, borderRadius: 999 },
-  legendLabel: { color: '#808080', fontSize: 9, fontWeight: '900', textTransform: 'uppercase' },
-  legendValue: { color: '#fff', fontSize: 13, fontWeight: '900' },
+  legendLabel: { color: '#94A3B8', fontSize: 9, fontWeight: '900', textTransform: 'uppercase' },
+  legendValue: { color: '#F8FAFC', fontSize: 13, fontWeight: '900' },
 });

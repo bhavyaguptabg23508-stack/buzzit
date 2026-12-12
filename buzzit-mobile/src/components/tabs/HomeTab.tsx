@@ -9,7 +9,6 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
   Car,
   Coffee,
@@ -37,7 +36,7 @@ function getMerchantStyle(merchant: string): {
     return { color: '#22C55E', bg: 'rgba(34,197,94,0.15)', Icon: Car };
   }
   if (m.includes('starbucks') || m.includes('cafe') || m.includes('coffee')) {
-    return { color: '#9CA3AF', bg: 'rgba(156,163,175,0.15)', Icon: Coffee };
+    return { color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', Icon: Coffee };
   }
   if (m.includes('amazon') || m.includes('flipkart') || m.includes('shop')) {
     return { color: '#EC489A', bg: 'rgba(236,72,154,0.15)', Icon: ShoppingBag };
@@ -147,10 +146,10 @@ export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
 
         <View style={styles.actionPillsRow}>
           <Pressable style={styles.primaryPillWrap} onPress={() => setAddMoneyOpen(true)}>
-            <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.primaryPill}>
-              <Plus size={14} color="#000" />
+            <View style={styles.primaryPill}>
+              <Plus size={15} color="#FFFFFF" />
               <Text style={styles.primaryPillText}>Add ₹100</Text>
-            </LinearGradient>
+            </View>
           </Pressable>
 
           <Pressable style={styles.ghostPill} onPress={() => setLogSpendOpen(true)}>
@@ -218,7 +217,7 @@ export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
             <Switch
               value={dailyDepositActive}
               onValueChange={setDailyDepositActive}
-              trackColor={{ false: '#262626', true: '#9ca3af' }}
+              trackColor={{ false: '#262D38', true: '#2563EB' }}
               thumbColor="#ffffff"
             />
           </View>
@@ -353,9 +352,9 @@ export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
                 <Text style={styles.modalCancelText}>Cancel</Text>
               </Pressable>
               <Pressable style={styles.modalSaveWrap} onPress={handleSubmitSpend}>
-                <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.modalSave}>
+                <View style={styles.modalSave}>
                   <Text style={styles.modalSaveText}>Round Up</Text>
-                </LinearGradient>
+                </View>
               </Pressable>
             </View>
           </View>
@@ -380,9 +379,9 @@ export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
                 <Text style={styles.modalCancelText}>Cancel</Text>
               </Pressable>
               <Pressable style={styles.modalSaveWrap} onPress={handleSaveDeposit}>
-                <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.modalSave}>
+                <View style={styles.modalSave}>
                   <Text style={styles.modalSaveText}>Save Amount</Text>
-                </LinearGradient>
+                </View>
               </Pressable>
             </View>
           </View>
@@ -407,9 +406,9 @@ export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
                 <Text style={styles.modalCancelText}>Cancel</Text>
               </Pressable>
               <Pressable style={styles.modalSaveWrap} onPress={handleAddMoney}>
-                <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.modalSave}>
+                <View style={styles.modalSave}>
                   <Text style={styles.modalSaveText}>Invest Now</Text>
-                </LinearGradient>
+                </View>
               </Pressable>
             </View>
           </View>
@@ -424,10 +423,10 @@ const styles = StyleSheet.create({
   heroWrap: { paddingHorizontal: 16, paddingTop: 10, gap: 12 },
   heroHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   eyebrowMuted: {
-    color: '#9ca3af',
+    color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1.2,
+    fontWeight: '700',
+    letterSpacing: 1.1,
     textTransform: 'uppercase',
   },
   emeraldPill: {
@@ -438,26 +437,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
-  emeraldPillText: { color: '#22c55e', fontSize: 11, fontWeight: '800' },
+  emeraldPillText: { color: '#22C55E', fontSize: 11, fontWeight: '800' },
   balanceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
-  balanceBig: { color: '#ffffff', fontSize: 38, fontWeight: '900', letterSpacing: -1 },
-  returnsSub: { color: '#9ca3af', fontSize: 12, fontWeight: '600' },
+  balanceBig: { color: '#FFFFFF', fontSize: 38, fontWeight: '800', letterSpacing: -1 },
+  returnsSub: { color: '#94A3B8', fontSize: 12, fontWeight: '600' },
   actionPillsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   primaryPillWrap: { flex: 1 },
   primaryPill: {
     height: 40,
     borderRadius: 999,
+    backgroundColor: '#2563EB',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
   },
-  primaryPillText: { color: '#000', fontSize: 12, fontWeight: '900' },
+  primaryPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   ghostPill: {
     flex: 1,
     height: 40,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.10)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.15)',
     flexDirection: 'row',
@@ -465,20 +465,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  ghostPillText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+  ghostPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   boostCircle: {
     width: 40,
     height: 40,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.10)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.15)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boostCircleActive: { backgroundColor: '#e5e7eb', borderColor: '#e5e7eb' },
-  boostText: { color: '#fff', fontSize: 12, fontWeight: '900' },
-  boostTextActive: { color: '#000' },
+  boostCircleActive: { backgroundColor: '#2563EB', borderColor: '#2563EB' },
+  boostText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  boostTextActive: { color: '#FFFFFF' },
   carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
   carouselHeader: {
     paddingHorizontal: 16,
@@ -486,36 +486,36 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  viewAllText: { color: '#9ca3af', fontSize: 12, fontWeight: '700' },
+  viewAllText: { color: '#94A3B8', fontSize: 12, fontWeight: '700' },
   carouselList: { paddingHorizontal: 16, gap: 12 },
   peekCardPrimary: {
     width: 296,
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
-  ringPct: { color: '#fff', fontSize: 11, fontWeight: '900' },
+  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
   peekBody: { flex: 1, gap: 4 },
   peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6 },
-  peekTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  peekTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
   ratioChip: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: '#172554',
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  ratioChipText: { color: '#e5e7eb', fontSize: 10, fontWeight: '800' },
-  peekDesc: { color: '#808080', fontSize: 11, lineHeight: 15 },
+  ratioChipText: { color: '#93C5FD', fontSize: 10, fontWeight: '800' },
+  peekDesc: { color: '#94A3B8', fontSize: 11, lineHeight: 15 },
   peekCardSecondary: {
     width: 230,
-    backgroundColor: '#1c1c1c',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     padding: 14,
     flexDirection: 'row',
@@ -525,14 +525,14 @@ const styles = StyleSheet.create({
   },
   peekSecInfo: { flex: 1 },
   editTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  peekSecSub: { color: '#9ca3af', fontSize: 11, fontWeight: '600', marginTop: 3 },
+  peekSecSub: { color: '#60A5FA', fontSize: 11, fontWeight: '700', marginTop: 3 },
   bottomSheet: {
     flex: 1,
-    backgroundColor: '#0d0d0d',
+    backgroundColor: '#0D1117',
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.09)',
+    borderTopColor: '#262D38',
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 28,
@@ -542,11 +542,11 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    backgroundColor: '#262D38',
     alignSelf: 'center',
   },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sheetTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  sheetTitle: { color: '#F8FAFC', fontSize: 16, fontWeight: '800' },
   sheetHeaderRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   syncMiniBtn: {
     flexDirection: 'row',
@@ -555,34 +555,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: '#172554',
   },
-  syncMiniText: { color: '#fff', fontSize: 10, fontWeight: '800' },
+  syncMiniText: { color: '#93C5FD', fontSize: 10, fontWeight: '800' },
   setupBanner: {
-    backgroundColor: 'rgba(245,158,11,0.1)',
+    backgroundColor: 'rgba(245,158,11,0.12)',
     borderWidth: 1,
-    borderColor: 'rgba(245,158,11,0.25)',
+    borderColor: 'rgba(245,158,11,0.28)',
     borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
-  setupBannerText: { color: '#f59e0b', fontSize: 11, fontWeight: '700', textAlign: 'center' },
+  setupBannerText: { color: '#F59E0B', fontSize: 11, fontWeight: '700', textAlign: 'center' },
   groupedList: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#262D38',
     borderRadius: 24,
     overflow: 'hidden',
   },
   emptyRow: { padding: 20 },
-  emptyText: { color: '#808080', fontSize: 12, textAlign: 'center', lineHeight: 18 },
+  emptyText: { color: '#94A3B8', fontSize: 12, textAlign: 'center', lineHeight: 18 },
   txRow: {
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  txDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.07)' },
+  txDivider: { borderBottomWidth: 1, borderBottomColor: '#262D38' },
   txLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   txIconInner: {
     width: 32,
@@ -591,66 +591,66 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  txMerchant: { color: '#fff', fontSize: 14, fontWeight: '800' },
-  txMeta: { color: '#808080', fontSize: 11, marginTop: 1 },
-  txPlus: { color: '#22c55e', fontSize: 14, fontWeight: '900' },
+  txMerchant: { color: '#F8FAFC', fontSize: 14, fontWeight: '800' },
+  txMeta: { color: '#94A3B8', fontSize: 11, marginTop: 1 },
+  txPlus: { color: '#22C55E', fontSize: 14, fontWeight: '800' },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(0,0,0,0.78)',
     justifyContent: 'center',
     padding: 24,
   },
   modalCard: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderRadius: 28,
     padding: 24,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     gap: 12,
   },
-  modalTitle: { color: '#fff', fontSize: 18, fontWeight: '900', textTransform: 'uppercase' },
+  modalTitle: { color: '#F8FAFC', fontSize: 18, fontWeight: '900', textTransform: 'uppercase' },
   modeToggleRow: { flexDirection: 'row', gap: 8 },
   modeBtn: {
     flex: 1,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#1C222D',
     alignItems: 'center',
   },
-  modeBtnActive: { backgroundColor: '#fff' },
-  modeBtnText: { color: '#9ca3af', fontSize: 11, fontWeight: '800' },
-  modeBtnTextActive: { color: '#000' },
-  modalLabel: { color: '#808080', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1.5 },
+  modeBtnActive: { backgroundColor: '#2563EB' },
+  modeBtnText: { color: '#94A3B8', fontSize: 11, fontWeight: '800' },
+  modeBtnTextActive: { color: '#FFFFFF' },
+  modalLabel: { color: '#94A3B8', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1.5 },
   modalInput: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     borderRadius: 16,
     height: 52,
     paddingHorizontal: 16,
-    color: '#fff',
+    color: '#F8FAFC',
     fontSize: 18,
     fontWeight: '900',
   },
   modalTextInput: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     borderRadius: 16,
     height: 48,
     paddingHorizontal: 16,
-    color: '#fff',
+    color: '#F8FAFC',
     fontSize: 14,
     fontWeight: '700',
   },
   modalTextArea: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#1C222D',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     borderRadius: 16,
     minHeight: 92,
     padding: 14,
-    color: '#fff',
+    color: '#F8FAFC',
     fontSize: 13,
     textAlignVertical: 'top',
   },
@@ -660,12 +660,18 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: '#262D38',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  modalCancelText: { color: '#fff', fontSize: 12, fontWeight: '800', textTransform: 'uppercase' },
+  modalCancelText: { color: '#F8FAFC', fontSize: 12, fontWeight: '800', textTransform: 'uppercase' },
   modalSaveWrap: { flex: 1 },
-  modalSave: { height: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  modalSaveText: { color: '#000', fontSize: 12, fontWeight: '900', textTransform: 'uppercase' },
+  modalSave: {
+    height: 48,
+    borderRadius: 999,
+    backgroundColor: '#2563EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalSaveText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900', textTransform: 'uppercase' },
 });

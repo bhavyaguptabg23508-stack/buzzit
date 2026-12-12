@@ -72,7 +72,8 @@ const BuzzitShell = () => {
         showsVerticalScrollIndicator={false}
       >
         <LinearGradient
-          colors={['#232326', '#161618', '#0d0d0d']}
+          colors={['#16368F', '#0B1A42', '#0D1117']}
+          locations={[0, 0.22, 0.5]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={styles.heroBackdrop}
@@ -80,9 +81,9 @@ const BuzzitShell = () => {
           {/* Floating Pill Header */}
           <View style={styles.pillHeader}>
             <Pressable style={styles.brandPill} onPress={() => setActiveTab('home')}>
-              <LinearGradient colors={['#e5e7eb', '#9ca3af']} style={styles.logoCircle}>
+              <View style={styles.logoCircle}>
                 <Text style={styles.logoText}>BZ</Text>
-              </LinearGradient>
+              </View>
               <Text style={styles.screenPillTitle}>{tabTitles[activeTab]}</Text>
             </Pressable>
 
@@ -133,51 +134,49 @@ const BuzzitShell = () => {
       {/* Floating AI Assistant */}
       <AiAssistantModal />
 
-      {/* Bottom Navigation with Centered Elevated Streaks Button */}
+      {/* Bottom Navigation: Wealth Lab • Streaks • [Home] • Budget • Profile */}
       <View style={styles.bottomNav}>
-        <Pressable style={styles.navItem} onPress={() => setActiveTab('home')}>
-          <Home size={20} color={activeTab === 'home' ? '#ffffff' : '#808080'} />
-          <Text style={[styles.navLabel, activeTab === 'home' && styles.navLabelActive]}>
-            {t('home')}
-          </Text>
-        </Pressable>
-
         <Pressable style={styles.navItem} onPress={() => setActiveTab('wealthlab')}>
-          <FlaskConical size={20} color={activeTab === 'wealthlab' ? '#ffffff' : '#808080'} />
+          <FlaskConical size={20} color={activeTab === 'wealthlab' ? '#60A5FA' : '#94A3B8'} />
           <Text style={[styles.navLabel, activeTab === 'wealthlab' && styles.navLabelActive]}>
             {t('wealthlab')}
           </Text>
         </Pressable>
 
-        {/* Centered Elevated Streaks Logo Button (replaces scanner) */}
+        <Pressable style={styles.navItem} onPress={() => setActiveTab('streaks')}>
+          <Flame size={20} color={activeTab === 'streaks' ? '#60A5FA' : '#94A3B8'} />
+          <Text style={[styles.navLabel, activeTab === 'streaks' && styles.navLabelActive]}>
+            {t('streaks')}
+          </Text>
+        </Pressable>
+
+        {/* Centered Elevated Home Button */}
         <View style={styles.centerSlot}>
           <Pressable
             style={styles.centerFabWrap}
-            onPress={() => setActiveTab('streaks')}
-            accessibilityLabel="Streaks"
+            onPress={() => setActiveTab('home')}
+            accessibilityLabel={t('home')}
           >
-            <LinearGradient
-              colors={
-                activeTab === 'streaks'
-                  ? ['#ffffff', '#e5e7eb']
-                  : ['#e5e7eb', '#9ca3af', '#6b7280']
-              }
-              style={styles.centerFab}
+            <View
+              style={[
+                styles.centerFab,
+                activeTab === 'home' && styles.centerFabActive,
+              ]}
             >
-              <Flame size={24} color="#000000" />
-            </LinearGradient>
+              <Home size={24} color="#FFFFFF" />
+            </View>
           </Pressable>
         </View>
 
         <Pressable style={styles.navItem} onPress={() => setActiveTab('budget')}>
-          <PieChart size={20} color={activeTab === 'budget' ? '#ffffff' : '#808080'} />
+          <PieChart size={20} color={activeTab === 'budget' ? '#60A5FA' : '#94A3B8'} />
           <Text style={[styles.navLabel, activeTab === 'budget' && styles.navLabelActive]}>
             {t('budget')}
           </Text>
         </Pressable>
 
         <Pressable style={styles.navItem} onPress={() => setActiveTab('profile')}>
-          <User size={20} color={activeTab === 'profile' ? '#ffffff' : '#808080'} />
+          <User size={20} color={activeTab === 'profile' ? '#60A5FA' : '#94A3B8'} />
           <Text style={[styles.navLabel, activeTab === 'profile' && styles.navLabelActive]}>
             {t('profile')}
           </Text>
@@ -249,8 +248,8 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#0d0d0d' },
-  scroll: { flex: 1, backgroundColor: '#0d0d0d' },
+  safeArea: { flex: 1, backgroundColor: '#0D1117' },
+  scroll: { flex: 1, backgroundColor: '#0D1117' },
   scrollContent: { flexGrow: 1 },
   heroBackdrop: { flex: 1 },
   pillHeader: {
@@ -266,9 +265,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.10)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
+    borderColor: 'rgba(255,255,255,0.15)',
     paddingLeft: 6,
     paddingRight: 14,
     paddingVertical: 5,
@@ -277,28 +276,29 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 999,
+    backgroundColor: '#2563EB',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logoText: { color: '#000', fontSize: 11, fontWeight: '900' },
-  screenPillTitle: { color: '#fff', fontSize: 13, fontWeight: '800' },
+  logoText: { color: '#FFFFFF', fontSize: 11, fontWeight: '900' },
+  screenPillTitle: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
   headerRightRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   streakPill: {
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.10)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
+    borderColor: 'rgba(255,255,255,0.15)',
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
-  streakPillText: { color: '#fff', fontSize: 11, fontWeight: '800' },
+  streakPillText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
   circleIconBtn: {
     width: 36,
     height: 36,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.10)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
+    borderColor: 'rgba(255,255,255,0.15)',
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
@@ -307,28 +307,28 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -3,
     right: -3,
-    minWidth: 16,
-    height: 16,
+    minWidth: 18,
+    height: 18,
     borderRadius: 999,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: '#2563EB',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 3,
+    paddingHorizontal: 4,
   },
-  notifBadgeText: { color: '#000', fontSize: 9, fontWeight: '900' },
+  notifBadgeText: { color: '#FFFFFF', fontSize: 9, fontWeight: '900' },
   toastBanner: {
     position: 'absolute',
     top: 66,
     left: 16,
     right: 16,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#2563EB',
     borderRadius: 18,
     paddingHorizontal: 16,
     paddingVertical: 12,
     elevation: 12,
   },
-  toastTitle: { color: '#000', fontSize: 12, fontWeight: '900', textTransform: 'uppercase' },
-  toastDesc: { color: 'rgba(0,0,0,0.75)', fontSize: 11, fontWeight: '600', marginTop: 2 },
+  toastTitle: { color: '#FFFFFF', fontSize: 12, fontWeight: '900', textTransform: 'uppercase' },
+  toastDesc: { color: 'rgba(255,255,255,0.88)', fontSize: 11, fontWeight: '600', marginTop: 2 },
   bottomNav: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -336,47 +336,52 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingTop: 8,
     paddingBottom: 10,
-    backgroundColor: 'rgba(20,20,20,0.96)',
+    backgroundColor: 'rgba(22,27,34,0.96)',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.08)',
+    borderTopColor: '#262D38',
   },
   navItem: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 4 },
-  navLabel: { color: '#808080', fontSize: 10, fontWeight: '700' },
-  navLabelActive: { color: '#ffffff', fontWeight: '900' },
+  navLabel: { color: '#94A3B8', fontSize: 10, fontWeight: '600' },
+  navLabelActive: { color: '#60A5FA', fontWeight: '800' },
   centerSlot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   centerFabWrap: { marginTop: -26 },
   centerFab: {
     width: 52,
     height: 52,
     borderRadius: 999,
+    backgroundColor: '#2563EB',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 4,
-    borderColor: '#0d0d0d',
+    borderColor: '#0D1117',
     elevation: 8,
+  },
+  centerFabActive: {
+    backgroundColor: '#3B82F6',
+    borderColor: '#0D1117',
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(0,0,0,0.78)',
     justifyContent: 'center',
     padding: 24,
   },
   modalCard: {
-    backgroundColor: '#141414',
+    backgroundColor: '#161B22',
     borderRadius: 26,
     padding: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#262D38',
     gap: 8,
   },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
-  modalTitle: { color: '#fff', fontSize: 16, fontWeight: '900', textTransform: 'uppercase' },
+  modalTitle: { color: '#F8FAFC', fontSize: 16, fontWeight: '900', textTransform: 'uppercase' },
   langRow: {
     paddingVertical: 12,
     paddingHorizontal: 10,
     borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.04)',
+    backgroundColor: '#1C222D',
   },
-  langLabel: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  noNotifs: { color: '#808080', fontSize: 11, fontWeight: '800', textAlign: 'center', paddingVertical: 12 },
+  langLabel: { color: '#F8FAFC', fontSize: 12, fontWeight: '800' },
+  noNotifs: { color: '#94A3B8', fontSize: 11, fontWeight: '800', textAlign: 'center', paddingVertical: 12 },
 });
