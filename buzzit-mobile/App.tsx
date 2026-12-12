@@ -73,7 +73,7 @@ const BuzzitShell = () => {
       >
         <LinearGradient
           colors={['#16368F', '#0B1A42', '#0D1117']}
-          locations={[0, 0.22, 0.5]}
+          locations={[0, 0.42, 1]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={styles.heroBackdrop}
@@ -134,15 +134,8 @@ const BuzzitShell = () => {
       {/* Floating AI Assistant */}
       <AiAssistantModal />
 
-      {/* Bottom Navigation: Wealth Lab • Streaks • [Home] • Budget • Profile */}
+      {/* Bottom Navigation: Streaks | Wealth Lab | [HOME FAB] | Budget | Profile */}
       <View style={styles.bottomNav}>
-        <Pressable style={styles.navItem} onPress={() => setActiveTab('wealthlab')}>
-          <FlaskConical size={20} color={activeTab === 'wealthlab' ? '#60A5FA' : '#94A3B8'} />
-          <Text style={[styles.navLabel, activeTab === 'wealthlab' && styles.navLabelActive]}>
-            {t('wealthlab')}
-          </Text>
-        </Pressable>
-
         <Pressable style={styles.navItem} onPress={() => setActiveTab('streaks')}>
           <Flame size={20} color={activeTab === 'streaks' ? '#60A5FA' : '#94A3B8'} />
           <Text style={[styles.navLabel, activeTab === 'streaks' && styles.navLabelActive]}>
@@ -150,7 +143,14 @@ const BuzzitShell = () => {
           </Text>
         </Pressable>
 
-        {/* Centered Elevated Home Button */}
+        <Pressable style={styles.navItem} onPress={() => setActiveTab('wealthlab')}>
+          <FlaskConical size={20} color={activeTab === 'wealthlab' ? '#60A5FA' : '#94A3B8'} />
+          <Text style={[styles.navLabel, activeTab === 'wealthlab' && styles.navLabelActive]}>
+            {t('wealthlab')}
+          </Text>
+        </Pressable>
+
+        {/* Centered Elevated Home FAB */}
         <View style={styles.centerSlot}>
           <Pressable
             style={styles.centerFabWrap}
@@ -160,12 +160,15 @@ const BuzzitShell = () => {
             <View
               style={[
                 styles.centerFab,
-                activeTab === 'home' && styles.centerFabActive,
+                activeTab === 'home' ? styles.centerFabActive : styles.centerFabInactive,
               ]}
             >
               <Home size={24} color="#FFFFFF" />
             </View>
           </Pressable>
+          <Text style={[styles.navLabel, activeTab === 'home' && styles.navLabelActive]}>
+            {t('home')}
+          </Text>
         </View>
 
         <Pressable style={styles.navItem} onPress={() => setActiveTab('budget')}>
@@ -281,7 +284,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logoText: { color: '#FFFFFF', fontSize: 11, fontWeight: '900' },
-  screenPillTitle: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
+  screenPillTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
   headerRightRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   streakPill: {
     borderRadius: 999,
@@ -291,7 +294,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
-  streakPillText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
+  streakPillText: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
   circleIconBtn: {
     width: 36,
     height: 36,
@@ -315,7 +318,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  notifBadgeText: { color: '#FFFFFF', fontSize: 9, fontWeight: '900' },
+  notifBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '900' },
   toastBanner: {
     position: 'absolute',
     top: 66,
@@ -336,33 +339,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingTop: 8,
     paddingBottom: 10,
-    backgroundColor: 'rgba(22,27,34,0.96)',
+    backgroundColor: 'rgba(22, 27, 34, 0.96)',
     borderTopWidth: 1,
     borderTopColor: '#262D38',
   },
   navItem: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 4 },
-  navLabel: { color: '#94A3B8', fontSize: 10, fontWeight: '600' },
-  navLabelActive: { color: '#60A5FA', fontWeight: '800' },
-  centerSlot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  centerFabWrap: { marginTop: -26 },
+  navLabel: { color: '#94A3B8', fontSize: 10, fontWeight: '700' },
+  navLabelActive: { color: '#60A5FA', fontWeight: '900' },
+  centerSlot: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  centerFabWrap: { marginTop: -24 },
   centerFab: {
-    width: 52,
-    height: 52,
+    width: 50,
+    height: 50,
     borderRadius: 999,
-    backgroundColor: '#2563EB',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 4,
     borderColor: '#0D1117',
-    elevation: 8,
+    elevation: 10,
   },
   centerFabActive: {
-    backgroundColor: '#3B82F6',
-    borderColor: '#0D1117',
+    backgroundColor: '#2563EB',
+  },
+  centerFabInactive: {
+    backgroundColor: '#1E40AF',
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: 'rgba(0,0,0,0.75)',
     justifyContent: 'center',
     padding: 24,
   },

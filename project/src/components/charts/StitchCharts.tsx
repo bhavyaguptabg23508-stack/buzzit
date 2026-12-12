@@ -9,31 +9,34 @@ interface WaveSparklineProps {
   badgeText?: string;
 }
 
-const PATH_CONFIG: Record<SparkVariant, { d: string; fill: string; dotX: number; dotY: number; colX: number }> = {
+const PATH_CONFIG: Record<
+  SparkVariant,
+  { d: string; area: string; dotX: number; dotY: number; colX: number }
+> = {
   home: {
     d: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28',
-    fill: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28 L390,66 L0,66 Z',
+    area: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28 L390,66 L0,66 Z',
     dotX: 286,
     dotY: 22,
     colX: 274,
   },
   wealth: {
     d: 'M0,52 C60,50 110,42 170,36 C220,31 256,20 296,18 C332,16 360,12 390,10',
-    fill: 'M0,52 C60,50 110,42 170,36 C220,31 256,20 296,18 C332,16 360,12 390,10 L390,66 L0,66 Z',
+    area: 'M0,52 C60,50 110,42 170,36 C220,31 256,20 296,18 C332,16 360,12 390,10 L390,66 L0,66 Z',
     dotX: 296,
     dotY: 18,
     colX: 284,
   },
   streaks: {
     d: 'M0,54 C48,54 78,42 126,42 C174,42 204,28 248,26 C268,25 276,18 290,18 C326,18 352,24 390,16',
-    fill: 'M0,54 C48,54 78,42 126,42 C174,42 204,28 248,26 C268,25 276,18 290,18 C326,18 352,24 390,16 L390,66 L0,66 Z',
+    area: 'M0,54 C48,54 78,42 126,42 C174,42 204,28 248,26 C268,25 276,18 290,18 C326,18 352,24 390,16 L390,66 L0,66 Z',
     dotX: 290,
     dotY: 18,
     colX: 278,
   },
   budget: {
     d: 'M0,52 C48,50 86,38 134,40 C184,42 214,28 254,28 C272,28 276,20 286,20 C316,20 348,30 390,26',
-    fill: 'M0,52 C48,50 86,38 134,40 C184,42 214,28 254,28 C272,28 276,20 286,20 C316,20 348,30 390,26 L390,66 L0,66 Z',
+    area: 'M0,52 C48,50 86,38 134,40 C184,42 214,28 254,28 C272,28 276,20 286,20 C316,20 348,30 390,26 L390,66 L0,66 Z',
     dotX: 286,
     dotY: 20,
     colX: 274,
@@ -42,26 +45,24 @@ const PATH_CONFIG: Record<SparkVariant, { d: string; fill: string; dotX: number;
 
 export const WaveSparkline = ({ variant = 'home', badgeText }: WaveSparklineProps) => {
   const cfg = PATH_CONFIG[variant];
-  const gradId = `waveGrad-${variant}`;
+  const waveGradId = `waveFill-${variant}`;
   const colGradId = `colGlow-${variant}`;
 
   return (
-    <div className="relative h-20 w-full overflow-hidden pt-2">
+    <div className="relative w-full pt-3 pb-1">
       {badgeText && (
-        <div
-          className="absolute right-[22%] top-0 z-10 rounded-full bg-[#2563EB] text-white px-2.5 py-0.5 text-[11px] font-bold shadow-md tabular-nums pointer-events-none whitespace-nowrap"
-        >
+        <div className="absolute right-[22%] top-0 z-10 rounded-full bg-[#2563EB] text-white px-2.5 py-0.5 text-[11px] font-bold shadow-md tabular-nums pointer-events-none">
           {badgeText}
         </div>
       )}
       <svg
         viewBox="0 0 390 66"
         preserveAspectRatio="none"
-        className="w-full h-[64px] block"
+        className="w-full h-[66px] block"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={waveGradId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
@@ -71,14 +72,8 @@ export const WaveSparkline = ({ variant = 'home', badgeText }: WaveSparklineProp
           </linearGradient>
         </defs>
         <rect x={cfg.colX} y={cfg.dotY} width="24" height={66 - cfg.dotY} rx="4" fill={`url(#${colGradId})`} />
-        <path d={cfg.fill} fill={`url(#${gradId})`} />
-        <path
-          d={cfg.d}
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
+        <path d={cfg.area} fill={`url(#${waveGradId})`} />
+        <path d={cfg.d} fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
         <circle cx={cfg.dotX} cy={cfg.dotY} r="4.5" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2" />
       </svg>
     </div>

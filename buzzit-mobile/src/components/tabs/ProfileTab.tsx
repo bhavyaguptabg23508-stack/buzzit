@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Slider from '@react-native-community/slider';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   Bell,
   Calculator,
@@ -295,7 +296,7 @@ export const ProfileTab = () => {
             onValueChange={setRoundupNearest}
             minimumTrackTintColor="#2563EB"
             maximumTrackTintColor="#262D38"
-            thumbTintColor="#FFFFFF"
+            thumbTintColor="#ffffff"
           />
         </View>
 
@@ -343,16 +344,16 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(255,255,255,0.15)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarInitials: { color: '#fff', fontSize: 18, fontWeight: '900' },
+  avatarInitials: { color: '#F8FAFC', fontSize: 18, fontWeight: '900' },
   identityText: { flex: 1, gap: 2 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  fullName: { color: '#fff', fontSize: 19, fontWeight: '900' },
+  fullName: { color: '#F8FAFC', fontSize: 19, fontWeight: '900' },
   proPill: {
     backgroundColor: 'rgba(34,197,94,0.15)',
     borderWidth: 1,
@@ -361,16 +362,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  proPillText: { color: '#22c55e', fontSize: 9, fontWeight: '900' },
+  proPillText: { color: '#22C55E', fontSize: 9, fontWeight: '900' },
   emailText: { color: '#94A3B8', fontSize: 12 },
   switchPillWrap: {},
-  switchPill: {
-    borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    backgroundColor: '#2563EB',
-  },
-  switchPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  switchPill: { backgroundColor: '#2563EB', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  switchPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
   carouselSection: { paddingTop: 16, paddingBottom: 18, gap: 10 },
   carouselHeader: {
     paddingHorizontal: 16,
@@ -381,8 +377,8 @@ const styles = StyleSheet.create({
   eyebrowMuted: {
     color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1.1,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   nativeStatusLink: { color: '#22C55E', fontSize: 12, fontWeight: '700' },
@@ -469,14 +465,8 @@ const styles = StyleSheet.create({
   channelTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
   listenerActions: { flexDirection: 'row', gap: 8 },
   primaryActionWrap: { flex: 1 },
-  primaryAction: {
-    height: 38,
-    borderRadius: 999,
-    backgroundColor: '#2563EB',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  primaryActionText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
+  primaryAction: { height: 38, borderRadius: 999, backgroundColor: '#2563EB', alignItems: 'center', justifyContent: 'center' },
+  primaryActionText: { color: '#FFFFFF', fontSize: 11, fontWeight: '900' },
   secondaryAction: {
     paddingHorizontal: 14,
     height: 38,
@@ -491,7 +481,7 @@ const styles = StyleSheet.create({
   },
   secondaryActionText: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
   restrictedHint: { color: '#94A3B8', fontSize: 10, lineHeight: 15 },
-  debugBox: { backgroundColor: '#0D1117', borderRadius: 14, padding: 12, gap: 6, borderWidth: 1, borderColor: '#262D38' },
+  debugBox: { backgroundColor: '#0D1117', borderWidth: 1, borderColor: '#262D38', borderRadius: 14, padding: 12, gap: 6 },
   debugHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   debugTitle: { color: '#94A3B8', fontSize: 9, fontWeight: '900', letterSpacing: 1.5 },
   clearBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
@@ -499,7 +489,7 @@ const styles = StyleSheet.create({
   debugEmpty: { color: '#94A3B8', fontSize: 11 },
   debugRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   debugMeta: { color: '#F8FAFC', fontSize: 10, flex: 1 },
-  debugStatus: { color: '#F59E0B', fontSize: 10, fontWeight: '800' },
+  debugStatus: { color: '#f59e0b', fontSize: 10, fontWeight: '800' },
   debugMatched: { color: '#22C55E' },
   sliderHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sliderVal: { color: '#60A5FA', fontSize: 13, fontWeight: '900' },

@@ -2,13 +2,13 @@
 
 import React from 'react';
 import {
-  PieChart as PieIcon,
   Utensils,
   ShoppingBag,
   Car,
   Film,
   Zap,
   MoreHorizontal,
+  PieChart as PieIcon,
 } from 'lucide-react';
 import { Slider } from '../ui/slider';
 import { cn } from '@/lib/utils';
@@ -40,11 +40,12 @@ export const BudgetTab = () => {
   const totalSpent = displayExpenses.reduce((acc, curr) => acc + curr.value, 0);
   const remaining = budgetLimit - totalSpent;
   const percent = Math.min(Math.round((totalSpent / Math.max(budgetLimit, 1)) * 100), 100);
+  const overBudget = remaining < 0;
 
   return (
-    <div className="space-y-4">
-      {/* Stitch Budget Hero */}
-      <section className="px-4 pt-2 space-y-3">
+    <div className="flex-1 flex flex-col">
+      {/* Stitch Budget Spend & Limit Hero */}
+      <section className="px-4 pt-3 flex flex-col gap-3">
         <div>
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
@@ -53,12 +54,14 @@ export const BudgetTab = () => {
             <span
               className={cn(
                 'rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums border',
-                remaining >= 0
-                  ? 'bg-[#22C55E]/15 border-[#22C55E]/30 text-[#22C55E]'
-                  : 'bg-red-500/15 border-red-500/30 text-red-400'
+                overBudget
+                  ? 'bg-red-500/15 border-red-500/30 text-red-400'
+                  : 'bg-[#22C55E]/15 border-[#22C55E]/30 text-[#22C55E]'
               )}
             >
-              {remaining >= 0 ? `₹${remaining.toLocaleString()} left` : `Over ₹${Math.abs(remaining).toLocaleString()}`}
+              {overBudget
+                ? `Over by ₹${Math.abs(remaining).toLocaleString()}`
+                : `₹${remaining.toLocaleString()} left`}
             </span>
           </div>
           <div className="flex items-baseline gap-2 mt-1">
@@ -69,8 +72,7 @@ export const BudgetTab = () => {
           </div>
         </div>
 
-        {/* Glass Monthly Limit Control */}
-        <div className="rounded-2xl bg-white/10 border border-white/15 px-3.5 py-2.5 flex flex-col gap-1.5">
+        <div className="rounded-2xl bg-white/10 border border-white/15 px-3.5 py-2.5 flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase text-white/80">Monthly Limit</span>
             <span className="text-sm font-bold text-white tabular-nums">₹{budgetLimit.toLocaleString()}</span>
@@ -83,27 +85,27 @@ export const BudgetTab = () => {
             onValueChange={(v) => setBudgetLimit(v[0])}
           />
         </div>
-
-        <WaveSparkline variant="budget" badgeText={`${percent}% used`} />
       </section>
 
-      {/* Horizontal Budget Carousel */}
-      <section className="px-4 flex flex-col gap-2.5">
+      <WaveSparkline variant="budget" badgeText={`${percent}% used`} />
+
+      {/* Horizontal Peek Carousel */}
+      <section
+        aria-roledescription="carousel"
+        aria-label="Budget Health"
+        className="px-4 pt-1 pb-5 flex flex-col gap-2.5"
+      >
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#94A3B8]">Budget Health</h2>
           <span className="text-xs font-semibold text-[#94A3B8]">This Month ›</span>
         </div>
 
-        <div
-          aria-roledescription="carousel"
-          aria-label="Budget metrics"
-          className="flex gap-3 overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide pb-1"
-        >
-          <div
+        <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide">
+          <article
             role="group"
             aria-roledescription="slide"
             aria-label="1 of 2"
-            className="w-[295px] shrink-0 snap-center rounded-3xl bg-[#161B22] border border-[#262D38] p-3.5 shadow-md flex items-center gap-3"
+            className="w-[300px] shrink-0 snap-center rounded-3xl bg-[#161B22] border border-[#262D38] text-[#F8FAFC] p-3.5 shadow-md flex items-center gap-3"
           >
             <CircularProgressRing
               size={54}
@@ -116,41 +118,41 @@ export const BudgetTab = () => {
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1.5">
                 <p className="text-[13px] font-bold text-[#F8FAFC]">Budget Control</p>
-                <span className="rounded-full bg-[#172554] text-[#93C5FD] px-2 py-0.5 text-[10px] font-bold shrink-0">
-                  {remaining >= 0 ? 'On Track' : 'Over Cap'}
+                <span className="rounded-full bg-[#172554] text-blue-300 px-2 py-0.5 text-[10px] font-bold shrink-0">
+                  {overBudget ? 'Over Cap' : 'On Track'}
                 </span>
               </div>
               <p className="text-[11px] text-[#94A3B8] mt-0.5 leading-snug">
-                {remaining >= 0 ? 'Well under your monthly spend cap' : 'Spend exceeded monthly cap'}
+                {overBudget ? 'Monthly spend exceeded your cap' : 'Well under your monthly spend cap'}
               </p>
             </div>
-          </div>
+          </article>
 
-          <div
+          <article
             role="group"
             aria-roledescription="slide"
             aria-label="2 of 2"
-            className="w-[220px] shrink-0 snap-center rounded-3xl bg-[#1C222D] border border-[#262D38] p-3.5 shadow-md flex items-center justify-between gap-2.5"
+            className="w-[220px] shrink-0 snap-center rounded-3xl bg-[#1C222D] border border-[#262D38] text-[#F8FAFC] p-3.5 shadow-md flex items-center justify-between gap-2.5"
           >
             <div className="min-w-0">
               <p className="text-sm font-bold text-[#F8FAFC] leading-tight">{displayExpenses.length} Categories</p>
-              <p className="text-[11px] font-semibold text-[#60A5FA] mt-0.5 tabular-nums">
+              <p className="text-[11px] font-semibold text-blue-400 mt-0.5 tabular-nums">
                 ₹{totalSpent.toLocaleString()} total
               </p>
             </div>
-            <span className="w-9 h-9 rounded-full bg-[#2563EB]/15 text-[#60A5FA] flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-full bg-[#2563EB]/15 text-blue-400 flex items-center justify-center shrink-0">
               <PieIcon className="w-4 h-4" />
             </span>
-          </div>
+          </article>
         </div>
       </section>
 
-      {/* Bottom Sheet: Spend Breakdown */}
-      <section className="bg-[#0D1117] border-t border-[#262D38] rounded-t-[28px] px-4 pt-3 pb-6 space-y-3.5 shadow-[0_-8px_28px_rgba(0,0,0,0.45)]">
-        <div className="w-10 h-1 rounded-full bg-[#262D38] mx-auto" />
+      {/* Obsidian Bottom Sheet */}
+      <section className="flex-1 bg-[#0D1117] rounded-t-[28px] border-t border-[#262D38] px-4 pt-3 pb-8 flex flex-col gap-3.5 shadow-[0_-8px_28px_rgba(0,0,0,0.45)]">
+        <div className="w-10 h-1 rounded-full bg-[#262D38] mx-auto" aria-hidden="true" />
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-[#F8FAFC]">Spend Breakdown</h3>
-          <span className="rounded-full bg-[#172554] text-[#93C5FD] px-2.5 py-0.5 text-xs font-bold">This Month</span>
+          <h1 className="text-base font-bold text-[#F8FAFC]">Spend Breakdown</h1>
+          <span className="rounded-full bg-[#172554] text-blue-300 px-2.5 py-0.5 text-xs font-bold">This Month</span>
         </div>
 
         <div className="rounded-3xl bg-[#161B22] border border-[#262D38] divide-y divide-[#262D38] shadow-sm">
@@ -161,7 +163,10 @@ export const BudgetTab = () => {
               <div key={i} className="p-3.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <CircularProgressRing size={44} strokeWidth={3} progress={sharePct} color={exp.color}>
-                    <span style={{ color: exp.color }} className="flex items-center justify-center">
+                    <span
+                      className="w-8 h-8 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: `${exp.color}22`, color: exp.color }}
+                    >
                       <Icon className="w-4 h-4" />
                     </span>
                   </CircularProgressRing>

@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   Car,
   Coffee,
@@ -147,7 +148,7 @@ export const HomeTab = ({ hideBalance = false }: { hideBalance?: boolean }) => {
         <View style={styles.actionPillsRow}>
           <Pressable style={styles.primaryPillWrap} onPress={() => setAddMoneyOpen(true)}>
             <View style={styles.primaryPill}>
-              <Plus size={15} color="#FFFFFF" />
+              <Plus size={14} color="#FFFFFF" />
               <Text style={styles.primaryPillText}>Add ₹100</Text>
             </View>
           </Pressable>
@@ -425,8 +426,8 @@ const styles = StyleSheet.create({
   eyebrowMuted: {
     color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1.1,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   emeraldPill: {
@@ -439,7 +440,7 @@ const styles = StyleSheet.create({
   },
   emeraldPillText: { color: '#22C55E', fontSize: 11, fontWeight: '800' },
   balanceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
-  balanceBig: { color: '#FFFFFF', fontSize: 38, fontWeight: '800', letterSpacing: -1 },
+  balanceBig: { color: '#F8FAFC', fontSize: 38, fontWeight: '900', letterSpacing: -1 },
   returnsSub: { color: '#94A3B8', fontSize: 12, fontWeight: '600' },
   actionPillsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   primaryPillWrap: { flex: 1 },
@@ -452,7 +453,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  primaryPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  primaryPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
   ghostPill: {
     flex: 1,
     height: 40,
@@ -465,7 +466,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  ghostPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  ghostPillText: { color: '#F8FAFC', fontSize: 12, fontWeight: '800' },
   boostCircle: {
     width: 40,
     height: 40,
@@ -476,8 +477,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boostCircleActive: { backgroundColor: '#2563EB', borderColor: '#2563EB' },
-  boostText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  boostCircleActive: { backgroundColor: '#2563EB', borderColor: '#60A5FA' },
+  boostText: { color: '#F8FAFC', fontSize: 12, fontWeight: '900' },
   boostTextActive: { color: '#FFFFFF' },
   carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
   carouselHeader: {
@@ -499,7 +500,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
+  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '900' },
   peekBody: { flex: 1, gap: 4 },
   peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6 },
   peekTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
@@ -525,7 +526,7 @@ const styles = StyleSheet.create({
   },
   peekSecInfo: { flex: 1 },
   editTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  peekSecSub: { color: '#60A5FA', fontSize: 11, fontWeight: '700', marginTop: 3 },
+  peekSecSub: { color: '#60A5FA', fontSize: 11, fontWeight: '600', marginTop: 3 },
   bottomSheet: {
     flex: 1,
     backgroundColor: '#0D1117',
@@ -555,18 +556,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: '#172554',
+    backgroundColor: '#1C222D',
   },
-  syncMiniText: { color: '#93C5FD', fontSize: 10, fontWeight: '800' },
+  syncMiniText: { color: '#F8FAFC', fontSize: 10, fontWeight: '800' },
   setupBanner: {
-    backgroundColor: 'rgba(245,158,11,0.12)',
+    backgroundColor: 'rgba(245,158,11,0.1)',
     borderWidth: 1,
-    borderColor: 'rgba(245,158,11,0.28)',
+    borderColor: 'rgba(245,158,11,0.25)',
     borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
-  setupBannerText: { color: '#F59E0B', fontSize: 11, fontWeight: '700', textAlign: 'center' },
+  setupBannerText: { color: '#f59e0b', fontSize: 11, fontWeight: '700', textAlign: 'center' },
   groupedList: {
     backgroundColor: '#161B22',
     borderWidth: 1,
@@ -593,10 +594,10 @@ const styles = StyleSheet.create({
   },
   txMerchant: { color: '#F8FAFC', fontSize: 14, fontWeight: '800' },
   txMeta: { color: '#94A3B8', fontSize: 11, marginTop: 1 },
-  txPlus: { color: '#22C55E', fontSize: 14, fontWeight: '800' },
+  txPlus: { color: '#22C55E', fontSize: 14, fontWeight: '900' },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: 'rgba(0,0,0,0.75)',
     justifyContent: 'center',
     padding: 24,
   },
@@ -666,12 +667,6 @@ const styles = StyleSheet.create({
   },
   modalCancelText: { color: '#F8FAFC', fontSize: 12, fontWeight: '800', textTransform: 'uppercase' },
   modalSaveWrap: { flex: 1 },
-  modalSave: {
-    height: 48,
-    borderRadius: 999,
-    backgroundColor: '#2563EB',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  modalSave: { height: 48, borderRadius: 999, backgroundColor: '#2563EB', alignItems: 'center', justifyContent: 'center' },
   modalSaveText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900', textTransform: 'uppercase' },
 });

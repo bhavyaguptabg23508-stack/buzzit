@@ -59,7 +59,7 @@ export const SipCalculatorModal = ({
                 onValueChange={setSipAmount}
                 minimumTrackTintColor="#2563EB"
                 maximumTrackTintColor="#262D38"
-                thumbTintColor="#FFFFFF"
+                thumbTintColor="#ffffff"
               />
             </View>
 
@@ -76,7 +76,7 @@ export const SipCalculatorModal = ({
                 onValueChange={setSipYears}
                 minimumTrackTintColor="#2563EB"
                 maximumTrackTintColor="#262D38"
-                thumbTintColor="#FFFFFF"
+                thumbTintColor="#ffffff"
               />
             </View>
 
@@ -93,7 +93,7 @@ export const SipCalculatorModal = ({
                 onValueChange={setSipReturns}
                 minimumTrackTintColor="#2563EB"
                 maximumTrackTintColor="#262D38"
-                thumbTintColor="#FFFFFF"
+                thumbTintColor="#ffffff"
               />
             </View>
 
@@ -159,13 +159,13 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { color: '#F8FAFC', fontSize: 15, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
+  title: { color: '#fff', fontSize: 15, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
   closeBtn: { padding: 4 },
   body: { gap: 14 },
   sliderBlock: { gap: 4 },
   sliderHeader: { flexDirection: 'row', justifyContent: 'space-between' },
-  sliderLabel: { color: '#94A3B8', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  sliderValue: { color: '#F8FAFC', fontSize: 12, fontWeight: '900' },
+  sliderLabel: { color: '#808080', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
+  sliderValue: { color: '#fff', fontSize: 12, fontWeight: '900' },
   resultRow: { flexDirection: 'row', gap: 10 },
   resultDarkCard: {
     flex: 1,
@@ -185,6 +185,6 @@ const styles = StyleSheet.create({
   legendCol: { flex: 1, gap: 10 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   legendDot: { width: 10, height: 10, borderRadius: 999 },
-  legendLabel: { color: '#94A3B8', fontSize: 9, fontWeight: '900', textTransform: 'uppercase' },
-  legendValue: { color: '#F8FAFC', fontSize: 13, fontWeight: '900' },
+  legendLabel: { color: '#808080', fontSize: 9, fontWeight: '900', textTransform: 'uppercase' },
+  legendValue: { color: '#fff', fontSize: 13, fontWeight: '900' },
 });

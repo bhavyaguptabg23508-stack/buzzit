@@ -97,7 +97,6 @@ export function WaveSparkline({
   pillText: string;
   variant?: 'home' | 'wealth' | 'streaks' | 'budget';
 }) {
-  const [width, setWidth] = useState(390);
   const paths: Record<typeof variant, { d: string; area: string; dotX: number; dotY: number; colX: number }> = {
     home: {
       d: 'M0,54 C45,54 62,38 106,38 C150,38 168,48 210,42 C248,36 262,22 286,22 C314,22 338,34 390,28',
@@ -132,17 +131,11 @@ export function WaveSparkline({
   const p = paths[variant];
 
   return (
-    <View
-      style={styles.waveWrap}
-      onLayout={(e) => {
-        const w = e.nativeEvent.layout.width;
-        if (w > 0) setWidth(w);
-      }}
-    >
+    <View style={styles.waveWrap}>
       <View style={styles.wavePill}>
         <Text style={styles.wavePillText}>{pillText}</Text>
       </View>
-      <Svg viewBox="0 0 390 66" width={width} height={64} preserveAspectRatio="none">
+      <Svg viewBox="0 0 390 66" width="100%" height={62} preserveAspectRatio="none">
         <Defs>
           <SvgGradient id="waveAreaGrad" x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.22} />
@@ -322,13 +315,12 @@ const styles = StyleSheet.create({
   wavePill: {
     position: 'absolute',
     right: '20%',
-    top: 0,
+    top: 2,
     zIndex: 10,
     backgroundColor: '#2563EB',
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: 999,
-    elevation: 4,
   },
   wavePillText: {
     color: '#FFFFFF',

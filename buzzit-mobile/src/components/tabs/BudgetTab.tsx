@@ -21,7 +21,7 @@ const CATEGORY_META: Record<
   Shopping: { color: '#3B82F6', Icon: ShoppingBag },
   Transport: { color: '#22C55E', Icon: Car },
   Entertainment: { color: '#8B5CF6', Icon: Film },
-  Utilities: { color: '#3B82F6', Icon: Zap },
+  Utilities: { color: '#60A5FA', Icon: Zap },
   Others: { color: '#EC489A', Icon: MoreHorizontal },
 };
 
@@ -71,7 +71,7 @@ export const BudgetTab = () => {
             onValueChange={setBudgetLimit}
             minimumTrackTintColor="#2563EB"
             maximumTrackTintColor="#262D38"
-            thumbTintColor="#FFFFFF"
+            thumbTintColor="#ffffff"
           />
         </View>
       </View>
@@ -172,8 +172,8 @@ const styles = StyleSheet.create({
   eyebrowMuted: {
     color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1.1,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   statusPill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1 },
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   pillRed: { backgroundColor: 'rgba(239,68,68,0.15)', borderColor: 'rgba(239,68,68,0.3)' },
   statusPillText: { fontSize: 11, fontWeight: '800' },
   balanceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
-  balanceBig: { color: '#FFFFFF', fontSize: 34, fontWeight: '800', letterSpacing: -0.8 },
+  balanceBig: { color: '#F8FAFC', fontSize: 34, fontWeight: '900', letterSpacing: -0.8 },
   subText: { color: '#94A3B8', fontSize: 12, fontWeight: '600', flex: 1 },
   limitBox: {
     backgroundColor: 'rgba(255,255,255,0.10)',
@@ -194,8 +194,8 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   limitHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  limitLabel: { color: 'rgba(255,255,255,0.8)', fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  limitVal: { color: '#FFFFFF', fontSize: 13, fontWeight: '900' },
+  limitLabel: { color: 'rgba(255,255,255,0.8)', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  limitVal: { color: '#F8FAFC', fontSize: 13, fontWeight: '900' },
   carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
   carouselHeader: {
     paddingHorizontal: 16,
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
+  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '900' },
   peekBody: { flex: 1, gap: 4 },
   peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6 },
   peekTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },

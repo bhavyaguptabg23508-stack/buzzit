@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Award, CheckCircle2, Flame, Lock, Star, Trophy, Zap } from 'lucide-react-native';
 import { useBuzzit } from '../../lib/store';
 import { CircularProgressRing, WaveSparkline } from '../charts/SvgCharts';
@@ -157,8 +158,8 @@ const styles = StyleSheet.create({
   eyebrowMuted: {
     color: '#94A3B8',
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1.1,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   emeraldPill: {
@@ -169,9 +170,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
-  emeraldPillText: { color: '#22C55E', fontSize: 11, fontWeight: '800' },
+  emeraldPillText: { color: '#22c55e', fontSize: 11, fontWeight: '800' },
   pointsRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
-  pointsBig: { color: '#FFFFFF', fontSize: 34, fontWeight: '800', letterSpacing: -0.8 },
+  pointsBig: { color: '#F8FAFC', fontSize: 34, fontWeight: '900', letterSpacing: -0.8 },
   pointsSub: { color: '#94A3B8', fontSize: 12, fontWeight: '600', textAlign: 'right', flex: 1 },
   pillsRow: { flexDirection: 'row', gap: 10 },
   ghostPill: {
@@ -186,7 +187,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  ghostPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  ghostPillText: { color: '#F8FAFC', fontSize: 12, fontWeight: '800' },
   silverPill: {
     flex: 1,
     height: 38,
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  silverPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  silverPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
   carouselSection: { paddingTop: 6, paddingBottom: 18, gap: 10 },
   carouselHeader: {
     paddingHorizontal: 16,
@@ -218,7 +219,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '800' },
+  ringPct: { color: '#F8FAFC', fontSize: 11, fontWeight: '900' },
   peekBody: { flex: 1, gap: 4 },
   peekTitleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   peekTitle: { color: '#F8FAFC', fontSize: 13, fontWeight: '800' },
@@ -241,12 +242,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  ptsGreen: { color: '#22C55E', fontSize: 11, fontWeight: '700', marginTop: 3 },
+  ptsGreen: { color: '#22c55e', fontSize: 11, fontWeight: '700', marginTop: 3 },
   starIconCircle: {
     width: 36,
     height: 36,
     borderRadius: 999,
-    backgroundColor: 'rgba(34,197,94,0.15)',
+    backgroundColor: 'rgba(34,197,94,0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -300,7 +301,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#161B22',
     borderRadius: 20,
     padding: 14,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderStyle: 'dashed',
     borderColor: '#262D38',
     flexDirection: 'row',
